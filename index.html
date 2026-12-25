@@ -1,1100 +1,2096 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10233f">
-  
-  <link rel="icon" href="./qarzhy/static/brand.svg" type="image/svg+xml">
-  <link rel="icon" href="./qarzhy/static/icons/icon-192.png" type="image/png">
-  <link rel="apple-touch-icon" href="./qarzhy/static/icons/icon-192.png">
-  <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script>try{if(localStorage.getItem('qarzhy-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
-  <title>Qarzhy KZ — Финансы в порядке</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>Qarzhy KZ — Финансы и бюджет</title>
   <style>
-    :root{--bg:#f3f6fb;--ink:#17243a;--muted:#566273;--panel:#fff;--line:#e4eaf2;--green:#087f62;--red:#c34252;--accent:#3978f6;--navy:#10233f;--mint:#68dfbd;--input:#fff;--soft:#edf3ff;--soft-ink:#315da8}
-    :root[data-theme="dark"]{--bg:#0e1726;--ink:#e7edf5;--muted:#a3b0c2;--panel:#172436;--line:#2c3b50;--green:#57c7a5;--red:#ff7585;--accent:#7ea8ff;--navy:#243b5a;--input:#111e30;--soft:#21334d;--soft-ink:#c2d5ff;color-scheme:dark}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#e5f4f3 0,transparent 36%),var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",Arial,sans-serif}
-    :root[data-theme="dark"] body{background:radial-gradient(ellipse at 10% 0%,#172b3b 0,transparent 36%),var(--bg)}
-    button,input,select{font:inherit}button{cursor:pointer}.top{background:linear-gradient(112deg,#10233f,#1b3658);color:#fff;padding:17px max(calc((100% - 1160px)/2),24px);display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 5px 20px #10233f18}
-    .brand-lockup{display:flex;align-items:center;gap:10px;flex:0 0 auto}
-    .brand-mark{display:block;width:36px;height:36px;border-radius:11px;box-shadow:0 3px 12px #07172955}
-    .brand{font-size:23px;font-weight:760;letter-spacing:-.6px}.brand em{color:var(--mint);font-style:normal}
-    .tools{display:flex;align-items:center;gap:12px}.language-label{font-size:12px;color:#c1cede}.language-select{min-height:44px;border:1px solid #ffffff2c;border-radius:9px;padding:7px 9px;background:#ffffff12;color:white}.language-select option{color:#14243a}
-    .top-brand{display:flex;align-items:center;gap:12px}.menu-toggle,.drawer-close{min-width:44px;min-height:44px;border:1px solid #ffffff35;border-radius:9px;padding:8px 11px;background:#ffffff12;color:#fff;font-size:18px;line-height:1}
-    .drawer-overlay{position:fixed;inset:0;z-index:9;background:#07172988;backdrop-filter:blur(2px)}
-    .drawer{position:fixed;z-index:10;inset:0 auto 0 0;width:min(360px,88vw);overflow:auto;padding:20px;background:var(--panel);color:var(--ink);box-shadow:12px 0 40px #07172933;transform:translateX(0);animation:drawer-in .18s ease-out}
-    .drawer[hidden],.drawer-overlay[hidden]{display:none}@keyframes drawer-in{from{transform:translateX(-16px);opacity:.7}to{transform:translateX(0);opacity:1}}
-    .drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line)}.drawer-close{border-color:var(--line);background:var(--soft);color:var(--ink);font-size:24px}
-    .drawer-nav{display:grid;gap:5px;padding-top:12px}.drawer-link{width:100%;min-height:44px;border:0;border-radius:9px;padding:11px 12px;background:transparent;color:var(--ink);text-align:left;font-weight:600}.drawer-link:hover,.drawer-link:focus-visible,.drawer-link[aria-current="page"]{background:var(--soft);color:var(--soft-ink)}
-    .demo-open{min-height:44px;display:inline-flex;align-items:center;border:1px solid #ffffff35;border-radius:9px;padding:7px 10px;background:#ffffff12;color:white;text-decoration:none;font-size:12px;font-weight:650}
-    .demo-banner{max-width:1332px;margin:18px auto 0;padding:16px 20px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 18px;border:1px solid #e3b960;border-radius:14px;background:#fff8e8;color:#513b11}
-    .demo-banner p{margin:3px 0 0;font-size:13px}.demo-banner .buttons{margin:0}.demo-banner .msg{grid-column:1/-1;color:var(--green)}
-    .onboarding{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:16px;border-color:#a9c5ff;background:linear-gradient(120deg,var(--panel),var(--soft))}
-    .onboarding[hidden]{display:none}.onboarding-kicker{font-size:19px;font-weight:750}.onboarding p{max-width:720px;margin:5px 0 0;color:var(--muted)}.onboarding .buttons{flex:0 0 auto;margin:0}
-    .info-panel .panel{max-width:980px}.guide-list{display:grid;gap:14px;padding-left:23px}.guide-list li{padding-left:4px}.copyright{margin-top:24px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
-    .theme-toggle{min-height:44px;border:1px solid #ffffff35;border-radius:9px;padding:7px 10px;background:#ffffff12;color:white;font-size:12px;font-weight:650}
-    main{max-width:1380px;margin:34px auto;padding:0 24px 64px}.welcome{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:22px;padding:25px 28px;background:linear-gradient(125deg,var(--panel),var(--soft));border:1px solid var(--line);border-radius:22px;box-shadow:0 12px 34px #17243a0a}h1{margin:0;font-size:32px;letter-spacing:-.9px}.subtitle{color:var(--muted);margin-top:6px}
-    .month-picker{display:grid;grid-template-columns:minmax(125px,1.3fr) minmax(84px,.7fr);gap:7px;min-width:230px}
-    .month-picker select,.date-selects select{min-width:0;border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:var(--input);color:var(--ink);box-shadow:0 2px 6px #14243a08}
-    .date-selects{display:grid;grid-template-columns:.75fr 1.35fr 1fr;gap:6px}
-    .date-selects select{width:100%;padding:10px 7px}
-    .settings-toggle input{width:auto;align-self:flex-start;accent-color:var(--accent)}
-    .template-tools{padding-top:14px;border-top:1px solid var(--line)}
-    .compact .card,.compact .panel{padding:14px}
-    .compact th,.compact td{padding:7px 6px}
-    .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-    .card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 8px 26px #17243a08}.card{position:relative;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease}.card:hover{transform:translateY(-2px);box-shadow:0 12px 30px #17243a12}.card:after{content:"";position:absolute;right:-20px;top:-35px;width:90px;height:90px;border-radius:50%;background:#3978f60b}
-    .card small,.label{color:var(--muted);font-size:13px}.money{font-size:26px;font-weight:740;margin-top:5px;letter-spacing:-.5px}.income{color:var(--green)}.expense{color:var(--red)}
-    .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}.panel-title{display:flex;align-items:center;gap:9px;margin-bottom:15px}h2{font-size:17px;margin:0}.icon{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#eaf1ff;color:#315da8;font-weight:700}
-    .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:12px;color:var(--muted)}.field input,.field select{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 11px;background:var(--input);color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #3978f61a}.wide{grid-column:1/-1}
-    .buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.btn{min-height:44px;border:0;border-radius:9px;padding:9px 13px;font-size:13px;font-weight:650;text-decoration:none;transition:transform .15s,filter .15s}.btn:hover{filter:brightness(.97);transform:translateY(-1px)}.primary{background:var(--navy);color:white}.secondary{background:var(--soft);color:var(--soft-ink)}.danger{color:var(--red);background:#fff0f1;padding:6px 9px}.msg{min-height:20px;margin-top:7px;color:var(--red);font-size:13px}
-    .budgetrow{margin:14px 0}.budgetmeta{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin-bottom:6px}.track{height:8px;background:#edf0f5;border-radius:10px;overflow:hidden}.bar{height:100%;background:var(--green);border-radius:10px;transition:width .35s ease}.bar.warning{background:#e5a331}.bar.exceeded{background:var(--red)}.state-label{color:var(--muted);font-size:11px}
-    .empty{color:var(--muted);font-size:13px;padding:7px 0}.section-gap{margin-top:16px}.tablehead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.tablehead .buttons{margin:0}
-    .tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:11px 8px;white-space:nowrap}th{font-weight:550;color:var(--muted)}td.desc{max-width:240px;overflow:hidden;text-overflow:ellipsis}.action-cell .buttons{margin:0;gap:5px}.kind{font-size:12px;padding:4px 8px;border-radius:20px;background:#f0f3f7}.kind.income{background:#e9f7f2}.kind.expense{background:#fff0f1}.amount{font-weight:650}
-    .tab-panel[hidden]{display:none}
-    .filterbar{display:grid;grid-template-columns:minmax(180px,2fr) repeat(3,minmax(130px,1fr));gap:9px;margin:0 0 13px}
-    .filterbar input,.filterbar select{min-width:0;border:1px solid var(--line);border-radius:9px;padding:9px 10px;background:var(--input);color:var(--ink)}
-    .filterbar input:focus,.filterbar select:focus{outline:2px solid var(--accent);outline-offset:1px}
-    .cashflow-panel{overflow:hidden}.chart-legend{display:flex;gap:16px;flex-wrap:wrap;margin:-3px 0 10px;color:var(--muted);font-size:12px}
-    .chart-legend span{display:flex;align-items:center;gap:6px}.legend-dot{width:9px;height:9px;border-radius:50%;display:inline-block}
-    .income-dot,.income-bar{background:var(--green)}.expense-dot,.expense-bar{background:var(--red)}
-    .cashflow-chart{display:flex;align-items:stretch;gap:4px;min-height:142px;overflow-x:auto;padding:8px 2px 3px;border-bottom:1px solid var(--line);scrollbar-color:var(--muted) transparent}
-    .cashflow-day{flex:1 0 18px;min-width:18px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px}
-    .cashflow-bars{height:112px;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:2px}
-    .cashflow-bar{display:block;flex:1 1 7px;max-width:10px;min-height:0;border-radius:4px 4px 1px 1px;opacity:.88;transition:height .25s ease}
-    .cashflow-day-label{font-size:10px;color:var(--muted);line-height:1.2}.chart-caption{margin:10px 0 0;color:var(--muted);font-size:12px}
-    .btn:disabled{cursor:wait;opacity:.6;transform:none}.msg:empty{min-height:0;margin:0}
-    h3{font-size:14px;margin:0 0 9px;color:var(--ink)}
-    tbody tr:hover{background:var(--soft)}
-    button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-    .export-copy{color:var(--muted);max-width:680px;margin:0}.export-panel{min-height:180px}
-    .pagination{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:14px;color:var(--muted);font-size:12px}
-    .pagination select{border:1px solid var(--line);border-radius:8px;padding:7px;background:var(--input);color:var(--ink)}
-    .import-mapping-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:12px}
-    .import-mapping-grid label{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:12px}
-    .import-mapping-grid select{min-width:0;border:1px solid var(--line);border-radius:9px;padding:9px;background:var(--input);color:var(--ink)}
-    .import-row-error{white-space:normal!important;min-width:160px;color:var(--red)}
-    .import-amount-cell small{display:block;color:var(--muted);font-weight:400}
-    .force-duplicate{display:inline-flex;align-items:center;gap:6px;margin-top:6px;color:var(--ink);font-size:11px}
-    .force-duplicate input{accent-color:var(--accent)}
-    .currency-tools{display:flex;align-items:center;gap:7px}
-    :root[data-theme="dark"] .icon{background:#263957;color:#c2d5ff}
-    :root[data-theme="dark"] .track,:root[data-theme="dark"] .kind{background:#263347}
-    :root[data-theme="dark"] .kind.income{background:#173a35}:root[data-theme="dark"] .kind.expense{background:#402b37}
-    :root[data-theme="dark"] .danger{background:#402b37}
-    :root[data-theme="dark"] .language-select option{background:#172436;color:#e7edf5}
-    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
-    @media(max-width:760px){.cards{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.top{padding:14px 16px;flex-wrap:wrap}main{margin-top:22px;padding:0 15px 36px}.welcome{align-items:start;flex-direction:column}.month-picker{width:100%;min-width:0;max-width:320px}.money{font-size:23px}.tablehead{align-items:flex-start;flex-direction:column}.filterbar{grid-template-columns:1fr 1fr}.import-mapping-grid{grid-template-columns:1fr 1fr}.demo-banner{margin:12px 15px 0;grid-template-columns:1fr}.onboarding{align-items:flex-start;flex-direction:column}.onboarding .buttons{width:100%}}
-    @media(max-width:760px){.cashflow-day{flex-basis:16px;min-width:16px}.cashflow-bars{height:96px}}
-    @media(max-width:430px){.tools{width:100%;justify-content:space-between;flex-wrap:wrap}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}.welcome{padding:17px}.cashflow-chart{gap:3px}.import-mapping-grid{grid-template-columns:1fr}.pagination{justify-content:center}.demo-banner{padding:14px}.demo-banner .buttons{width:100%}}
+    :root {
+      --bg: #f3f7fa;
+      --surface: #ffffff;
+      --surface-soft: #eef3f8;
+      --text: #0f172a;
+      --muted: #526071;
+      --border: #d8e2ec;
+      --primary: #0f766e;
+      --primary-ink: #ffffff;
+      --primary-soft: rgba(15, 118, 110, 0.12);
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.12);
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.14);
+      --warn: #d97706;
+      --warn-soft: rgba(217, 119, 6, 0.14);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.14);
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --nav-h: 68px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #070d18;
+      --surface: #10192b;
+      --surface-soft: #17233a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #24334d;
+      --primary: #14b8a6;
+      --primary-ink: #041312;
+      --primary-soft: rgba(20, 184, 166, 0.18);
+      --accent: #60a5fa;
+      --accent-soft: rgba(96, 165, 250, 0.16);
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.16);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.16);
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.16);
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      min-height: 100%;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -25%;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 14% 12%, rgba(20, 184, 166, 0.16), transparent 42%),
+        radial-gradient(circle at 86% 20%, rgba(37, 99, 235, 0.14), transparent 44%),
+        radial-gradient(circle at 50% 92%, rgba(5, 150, 105, 0.12), transparent 50%);
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 14px 14px calc(var(--nav-h) + 86px);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      background: linear-gradient(145deg, var(--surface) 0%, var(--surface-soft) 100%);
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .seg {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2px;
+    }
+
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 9px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .seg button.active {
+      background: var(--primary);
+      color: var(--primary-ink);
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .period-row {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr auto;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    select, input, textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    select:focus, input:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-ink);
+    }
+
+    .btn-accent {
+      background: var(--accent-soft);
+      border-color: rgba(37, 99, 235, 0.35);
+      color: var(--accent);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: rgba(220, 38, 38, 0.35);
+      color: var(--danger);
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .kpi-lbl {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .kpi-val {
+      font-size: 20px;
+      font-weight: 800;
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-val.inc { color: var(--ok); }
+    .kpi-val.exp { color: var(--danger); }
+
+    .kpi-sub {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .balance-card {
+      background: linear-gradient(135deg, #0f766e 0%, #065f46 100%);
+      color: #ffffff;
+      border: 0;
+    }
+
+    .balance-card .kpi-lbl,
+    .balance-card .kpi-sub {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .balance-card .kpi-val {
+      font-size: 28px;
+      color: #ffffff;
+    }
+
+    .delta-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .delta-pill.up { background: var(--ok-soft); color: var(--ok); }
+    .delta-pill.down { background: var(--danger-soft); color: var(--danger); }
+    .delta-pill.flat { background: var(--surface-soft); color: var(--muted); }
+
+    .section-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .donut-wrap {
+      display: grid;
+      grid-template-columns: 126px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .bars {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .track {
+      height: 8px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .chart-tooltip {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chart-tooltip strong { color: var(--text); }
+
+    .trend-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      align-items: end;
+      height: 124px;
+      padding-top: 12px;
+    }
+
+    .trend-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .trend-bars {
+      height: 92px;
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 3px;
+    }
+
+    .tbar {
+      width: 10px;
+      border-radius: 5px 5px 0 0;
+      min-height: 2px;
+    }
+
+    .tbar.inc { background: var(--ok); }
+    .tbar.exp { background: var(--danger); }
+    .tlabel { font-size: 11px; color: var(--muted); font-weight: 700; }
+
+    .forecast-grid, .sim-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .mini-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px;
+    }
+
+    .mini-val {
+      font-size: 15px;
+      font-weight: 800;
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tx-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tx-item {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .tx-title { font-size: 14px; font-weight: 800; }
+    .tx-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .tx-amt { font-size: 14px; font-weight: 800; text-align: right; white-space: nowrap; }
+    .tx-amt.inc { color: var(--ok); }
+    .tx-amt.exp { color: var(--danger); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .badge.normal { background: var(--ok-soft); color: var(--ok); }
+    .badge.warning { background: var(--warn-soft); color: var(--warn); }
+    .badge.exceeded { background: var(--danger-soft); color: var(--danger); }
+
+    .tab-pane { display: none; flex-direction: column; gap: 12px; }
+    .tab-pane.active { display: flex; }
+
+    .fab {
+      position: fixed;
+      right: 18px;
+      bottom: calc(var(--nav-h) + 14px);
+      z-index: 20;
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      border: 0;
+      background: var(--primary);
+      color: var(--primary-ink);
+      font-size: 26px;
+      font-weight: 700;
+      box-shadow: 0 12px 26px rgba(15, 118, 110, 0.38);
+      cursor: pointer;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 25;
+      height: var(--nav-h);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 4px 6px calc(4px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .nav-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      cursor: pointer;
+      min-width: 0;
+    }
+
+    .nav-btn .ico { font-size: 18px; line-height: 1; }
+    .nav-btn .lbl {
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .nav-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .sheet {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(2, 6, 23, 0.62);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .sheet.show { display: flex; }
+
+    .sheet-box {
+      width: 100%;
+      max-width: 540px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .choice-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: var(--radius-md);
+      padding: 11px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .choice-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .choice-btn span { font-size: 11px; color: var(--muted); }
+
+    .confirm-banner {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--nav-h) + 16px);
+      transform: translateX(-50%) translateY(20px);
+      z-index: 60;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      max-width: 92vw;
+      box-shadow: var(--shadow);
+    }
+
+    .toast.show {
+      display: flex;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .privacy .secret { filter: blur(7px); user-select: none; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .empty { text-align: center; color: var(--muted); padding: 14px; font-size: 13px; }
+    .preview-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .preview-table th, .preview-table td { border-bottom: 1px solid var(--border); padding: 6px; text-align: left; }
   </style>
-<script src="./github_pages_api.js"></script>
 </head>
 <body>
-  <div class="drawer-overlay" id="drawer-overlay" aria-hidden="true" hidden></div><aside class="drawer" id="app-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-heading" hidden><div class="drawer-head"><h2 id="drawer-heading">Разделы</h2><button type="button" class="drawer-close" id="drawer-close" aria-label="Закрыть меню">×</button></div><nav class="drawer-nav" aria-label="Разделы"><button type="button" class="drawer-link" data-drawer-target="overview" aria-controls="tab-overview" aria-current="page">Обзор</button><button type="button" class="drawer-link" data-drawer-target="transactions" aria-controls="tab-transactions">Операции</button><button type="button" class="drawer-link" data-drawer-target="budgets" aria-controls="tab-budgets">Бюджет</button><button type="button" class="drawer-link" data-drawer-target="export" aria-controls="tab-export">Экспорт</button><button type="button" class="drawer-link" data-drawer-target="settings" aria-controls="tab-settings">Настройки</button><button type="button" class="drawer-link" data-drawer-target="import" aria-controls="tab-import">Импорт</button><button type="button" class="drawer-link" data-drawer-target="guide" aria-controls="tab-guide">Как пользоваться и примеры</button><button type="button" class="drawer-link" data-drawer-target="about" aria-controls="tab-about">О проекте</button></nav></aside>
-  <header class="top"><div class="top-brand">
-    <button class="menu-toggle" id="drawer-toggle" type="button" aria-controls="app-drawer" aria-expanded="false" aria-label="Открыть меню">☰</button>
-    <div class="brand-lockup"><img class="brand-mark" src="./qarzhy/static/brand.svg" alt="" aria-hidden="true"><div class="brand">Qarzhy<em> KZ</em></div></div></div><div class="tools">
-    
-    <label class="language-label" for="language">Язык</label>
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false"></button>
-    <select class="language-select" id="language" aria-label="Язык"><option value="ru" selected>Русский</option><option value="en">English</option><option value="kk">Қазақша</option></select>
-  </div></header>
-  
-  <main>
-    <section class="welcome"><div><h1>Финансы в порядке</h1><div class="subtitle">Доходы, расходы и бюджет в одном месте</div></div>
-      <div class="month-picker" role="group" aria-label="Выбрать месяц">
-        <label class="sr-only" for="month-number">Месяц</label>
-        <select id="month-number" aria-label="Месяц">
-          <option value=""></option><option value="01">Январь</option><option value="02">Февраль</option><option value="03">Март</option><option value="04">Апрель</option><option value="05">Май</option><option value="06">Июнь</option><option value="07">Июль</option><option value="08">Август</option><option value="09">Сентябрь</option><option value="10">Октябрь</option><option value="11">Ноябрь</option><option value="12">Декабрь</option></select>
-        <label class="sr-only" for="month-year">Год</label>
-        <select id="month-year" aria-label="Год">
-          <option value=""></option><option value="1976">1976</option><option value="1977">1977</option><option value="1978">1978</option><option value="1979">1979</option><option value="1980">1980</option><option value="1981">1981</option><option value="1982">1982</option><option value="1983">1983</option><option value="1984">1984</option><option value="1985">1985</option><option value="1986">1986</option><option value="1987">1987</option><option value="1988">1988</option><option value="1989">1989</option><option value="1990">1990</option><option value="1991">1991</option><option value="1992">1992</option><option value="1993">1993</option><option value="1994">1994</option><option value="1995">1995</option><option value="1996">1996</option><option value="1997">1997</option><option value="1998">1998</option><option value="1999">1999</option><option value="2000">2000</option><option value="2001">2001</option><option value="2002">2002</option><option value="2003">2003</option><option value="2004">2004</option><option value="2005">2005</option><option value="2006">2006</option><option value="2007">2007</option><option value="2008">2008</option><option value="2009">2009</option><option value="2010">2010</option><option value="2011">2011</option><option value="2012">2012</option><option value="2013">2013</option><option value="2014">2014</option><option value="2015">2015</option><option value="2016">2016</option><option value="2017">2017</option><option value="2018">2018</option><option value="2019">2019</option><option value="2020">2020</option><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option><option value="2027">2027</option><option value="2028">2028</option><option value="2029">2029</option><option value="2030">2030</option><option value="2031">2031</option><option value="2032">2032</option><option value="2033">2033</option><option value="2034">2034</option><option value="2035">2035</option><option value="2036">2036</option></select>
-      </div><input id="month" type="hidden"></section>
-    <div id="global-message" class="msg" role="alert" aria-live="assertive"></div>
-    <section class="tab-panel" id="tab-overview" data-tab-panel="overview"><section class="panel onboarding" id="onboarding-empty" hidden><div><span class="onboarding-kicker">Начните с первой операции</span><p>Добавьте первую операцию. Данные останутся в этом браузере и не будут синхронизироваться между устройствами.</p></div><div class="buttons"><button class="btn primary" id="onboarding-add" type="button">Добавить операцию</button></div></section><section class="cards">
-      <article class="card"><small>Доходы за месяц</small><div class="money income" id="income">—</div></article>
-      <article class="card"><small>Расходы за месяц</small><div class="money expense" id="expense">—</div></article>
-      <article class="card"><small>Остаток за месяц</small><div class="money" id="balance">—</div></article>
-    </section><section class="cards section-gap"><article class="card"><small>Расходы к прошлому месяцу</small><div class="money" id="trend">—</div><small id="trend-note"></small></article></section><section class="panel section-gap cashflow-panel"><div class="panel-title"><span class="icon">↗</span><h2>Денежный поток по дням</h2></div><div class="chart-legend"><span><i class="legend-dot income-dot"></i>Доходы за месяц</span><span><i class="legend-dot expense-dot"></i>Расходы за месяц</span></div><div id="cashflow-chart" class="cashflow-chart" role="img" aria-label="Денежный поток по дням"></div><p id="cashflow-summary" class="chart-caption" role="status" aria-live="polite">В этом месяце пока нет движений.</p></section><section class="panel section-gap"><h2>Расходы по категориям</h2><div id="category-breakdown" class="empty">За этот месяц расходов пока нет.</div></section><section class="panel section-gap"><h2>План-факт по центрам затрат</h2><div id="cost-center-summary" class="tablewrap"></div></section></section><section class="tab-panel" id="tab-transactions" data-tab-panel="transactions" hidden><section class="grid"><article class="panel"><div class="panel-title"><span class="icon">＋</span>
-        <h2 id="transaction-heading">Добавить операцию</h2></div>
-        <form id="transaction-form"><div class="formgrid">
-          <div class="field"><label for="kind">Тип</label>
-            <select id="kind"><option value="expense">Расход</option>
-              <option value="income">Доход</option></select></div>
-          <div class="field"><label id="amount-label" for="amount">Сумма, ₸</label>
-            <input id="amount" inputmode="decimal" placeholder="Например, 2500" required></div>
-          <div class="field"><label for="transaction-currency">Валюта операции</label><select id="transaction-currency"><option value="KZT" selected>KZT</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="RUB">RUB</option><option value="GBP">GBP</option><option value="CNY">CNY</option><option value="JPY">JPY</option><option value="CHF">CHF</option><option value="CAD">CAD</option><option value="AUD">AUD</option><option value="AED">AED</option><option value="TRY">TRY</option></select></div>
-          <div class="field" id="transaction-rate-field" hidden><label for="transaction-rate">Курс к KZT за 1 единицу</label><input id="transaction-rate" inputmode="decimal" placeholder="1.00"></div>
-          <div class="field"><label for="category">Категория</label>
-            <select id="category"><option value="Еда">Еда</option><option value="Жильё">Жильё</option><option value="Здоровье">Здоровье</option><option value="Образование">Образование</option><option value="Покупки">Покупки</option><option value="Развлечения">Развлечения</option><option value="Связь">Связь</option><option value="Транспорт">Транспорт</option></select></div>
-          <div class="field"><label>Дата</label>
-            <div class="date-selects">
-              <select id="occurred-day" aria-label="День" required>
-                <option value=""></option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option></select>
-              <select id="occurred-month" aria-label="Месяц" required>
-                <option value=""></option><option value="01">Январь</option><option value="02">Февраль</option><option value="03">Март</option><option value="04">Апрель</option><option value="05">Май</option><option value="06">Июнь</option><option value="07">Июль</option><option value="08">Август</option><option value="09">Сентябрь</option><option value="10">Октябрь</option><option value="11">Ноябрь</option><option value="12">Декабрь</option></select>
-              <select id="occurred-year" aria-label="Год" required>
-                <option value=""></option><option value="1926">1926</option><option value="1927">1927</option><option value="1928">1928</option><option value="1929">1929</option><option value="1930">1930</option><option value="1931">1931</option><option value="1932">1932</option><option value="1933">1933</option><option value="1934">1934</option><option value="1935">1935</option><option value="1936">1936</option><option value="1937">1937</option><option value="1938">1938</option><option value="1939">1939</option><option value="1940">1940</option><option value="1941">1941</option><option value="1942">1942</option><option value="1943">1943</option><option value="1944">1944</option><option value="1945">1945</option><option value="1946">1946</option><option value="1947">1947</option><option value="1948">1948</option><option value="1949">1949</option><option value="1950">1950</option><option value="1951">1951</option><option value="1952">1952</option><option value="1953">1953</option><option value="1954">1954</option><option value="1955">1955</option><option value="1956">1956</option><option value="1957">1957</option><option value="1958">1958</option><option value="1959">1959</option><option value="1960">1960</option><option value="1961">1961</option><option value="1962">1962</option><option value="1963">1963</option><option value="1964">1964</option><option value="1965">1965</option><option value="1966">1966</option><option value="1967">1967</option><option value="1968">1968</option><option value="1969">1969</option><option value="1970">1970</option><option value="1971">1971</option><option value="1972">1972</option><option value="1973">1973</option><option value="1974">1974</option><option value="1975">1975</option><option value="1976">1976</option><option value="1977">1977</option><option value="1978">1978</option><option value="1979">1979</option><option value="1980">1980</option><option value="1981">1981</option><option value="1982">1982</option><option value="1983">1983</option><option value="1984">1984</option><option value="1985">1985</option><option value="1986">1986</option><option value="1987">1987</option><option value="1988">1988</option><option value="1989">1989</option><option value="1990">1990</option><option value="1991">1991</option><option value="1992">1992</option><option value="1993">1993</option><option value="1994">1994</option><option value="1995">1995</option><option value="1996">1996</option><option value="1997">1997</option><option value="1998">1998</option><option value="1999">1999</option><option value="2000">2000</option><option value="2001">2001</option><option value="2002">2002</option><option value="2003">2003</option><option value="2004">2004</option><option value="2005">2005</option><option value="2006">2006</option><option value="2007">2007</option><option value="2008">2008</option><option value="2009">2009</option><option value="2010">2010</option><option value="2011">2011</option><option value="2012">2012</option><option value="2013">2013</option><option value="2014">2014</option><option value="2015">2015</option><option value="2016">2016</option><option value="2017">2017</option><option value="2018">2018</option><option value="2019">2019</option><option value="2020">2020</option><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option></select>
-            </div><input id="occurred_on" type="hidden"></div>
-          <div class="field"><label for="cost-center">Центр затрат</label>
-            <select id="cost-center"><option value="1">Общие</option><option value="2">Администрация</option><option value="3">Продажи</option><option value="4">Операции</option></select></div>
-          <div class="field wide"><label for="description">Комментарий · необязательно</label>
-            <input id="description" maxlength="120" placeholder="Например, обед"></div>
-        </div><div class="buttons"><button class="btn primary" id="transaction-submit" type="submit">Сохранить</button>
-        <button class="btn secondary" id="cancel-edit" type="button" hidden>Отмена</button></div>
-        <div class="msg" id="form-message" role="status" aria-live="polite"></div></form>
-        <div class="template-tools section-gap">
-          <div class="field"><label for="template-select">Шаблоны операций</label>
-            <select id="template-select"><option value="">Выберите шаблон</option></select>
-            <small id="template-empty" class="chart-caption">Сохранённых шаблонов пока нет.</small></div>
-          <div class="buttons"><button class="btn secondary" id="template-apply" type="button" disabled>Заполнить форму</button>
-            <button class="btn danger" id="template-delete" type="button" disabled>Удалить шаблон</button></div>
-          <div class="formgrid section-gap"><div class="field wide">
-            <label for="template-name">Название шаблона</label>
-            <input id="template-name" maxlength="60" placeholder="Название шаблона"></div>
-          </div>
-          <div class="buttons"><button class="btn secondary" id="template-save" type="button">Сохранить поля как шаблон</button></div>
-          <div id="template-message" class="msg" role="status" aria-live="polite"></div>
-        </div></article></section><section class="panel section-gap"><div class="tablehead"><h2>Операции</h2></div>
-        <div class="filterbar">
-          <input id="transaction-search" type="search" placeholder="Категория или комментарий"
-            aria-label="Поиск операций">
-          <select id="transaction-type" aria-label="Тип">
-            <option value="">Все типы</option>
-            <option value="income">Доход</option>
-            <option value="expense">Расход</option></select>
-          <select id="transaction-category" aria-label="Категория">
-            <option value="">Все категории</option></select>
-          <select id="transaction-center" aria-label="Центр затрат">
-            <option value="">Все центры</option></select>
+  <main class="app" id="appRoot">
+    <!-- Шапка и управление периодом -->
+    <section class="card hero">
+      <div class="hero-top">
+        <div>
+          <h1 class="brand-title">Qarzhy KZ</h1>
+          <p class="brand-sub" data-i18n="subtitle">Алматы · Финансы, бюджет и учёт</p>
         </div>
-        <div class="tablewrap"><table><thead><tr>
-        <th>Дата</th><th>Тип</th>
-        <th>Категория</th><th>Центр</th>
-        <th>Комментарий</th>
-        <th>Сумма</th><th>Действия</th></tr></thead>
-        <tbody id="transactions"><tr><td colspan="7" class="empty">…</td></tr></tbody></table></div>
-        <div class="pagination" id="pagination">
-          <label for="page-size">Строк на странице</label>
-          <select id="page-size"><option>25</option><option selected>50</option><option>100</option></select>
-          <button class="btn secondary" id="page-previous" type="button">Назад</button>
-          <span id="page-report" role="status" aria-live="polite"></span>
-          <button class="btn secondary" id="page-next" type="button">Далее</button>
-        </div></section></section><section class="tab-panel" id="tab-budgets" data-tab-panel="budgets" hidden><article class="panel"><div class="panel-title"><span class="icon">◉</span>
-        <h2>Лимиты расходов</h2></div>
-        <form id="budget-form"><div class="formgrid">
-          <div class="field"><label for="budget-category">Категория</label>
-            <select id="budget-category"><option value="Еда">Еда</option><option value="Жильё">Жильё</option><option value="Здоровье">Здоровье</option><option value="Образование">Образование</option><option value="Покупки">Покупки</option><option value="Развлечения">Развлечения</option><option value="Связь">Связь</option><option value="Транспорт">Транспорт</option></select></div>
-          <div class="field"><label for="budget-cost-center">Центр затрат</label>
-            <select id="budget-cost-center"><option value="1">Общие</option><option value="2">Администрация</option><option value="3">Продажи</option><option value="4">Операции</option></select></div>
-          <div class="field"><label for="budget-amount">Лимит на месяц, ₸</label>
-            <input id="budget-amount" inputmode="decimal" placeholder="Например, 2500" required></div>
-        </div><div class="buttons"><button class="btn secondary" type="submit">Сохранить лимит</button></div>
-        <div class="msg" id="budget-message" role="status" aria-live="polite"></div></form>
-        <div class="buttons"><button class="btn secondary" id="copy-previous-budget" type="button">Скопировать план прошлого месяца</button></div>
-        <div class="msg" id="budget-copy-message" role="status" aria-live="polite"></div>
-        <div id="budgets" class="empty">Добавьте лимит, чтобы следить за планом.</div>
-        <section class="section-gap"><h3>План-факт по центрам затрат</h3>
-          <div id="budget-center-summary" class="tablewrap"></div></section>
-        <section class="section-gap"><h3>План-факт по статьям и центрам</h3>
-          <div class="tablewrap"><table><thead><tr>
-            <th>Категория</th><th>Центр затрат</th>
-            <th>План</th><th>Факт</th>
-            <th>Остаток / Перерасход</th>
-            <th>Отклонение</th></tr></thead>
-            <tbody id="plan-fact"></tbody></table></div></section></article></section><section class="tab-panel" id="tab-export" data-tab-panel="export" hidden><article class="panel export-panel"><div class="panel-title"><span class="icon">⇩</span><h2>Экспорт отчёта</h2></div><p class="export-copy">Книга Excel содержит сводку за выбранный месяц и полный список операций с оформлением и фильтрами.</p><div class="buttons"><a id="export-xlsx" class="btn primary" href="/api/export.xlsx">Скачать Excel (.xlsx)</a><a id="export" class="btn secondary" href="/api/export.csv">Скачать CSV</a><a id="backup" class="btn secondary" href="/api/backup">Экспорт данных JSON</a></div></article></section><section class="tab-panel" id="tab-settings" data-tab-panel="settings" hidden>
-        <article class="panel"><div class="panel-title"><span class="icon">¤</span>
-          <h2>Настройки</h2></div>
-          <div class="field"><label for="display-currency">Валюта отображения</label>
-            <select id="display-currency"><option value="KZT">KZT</option></select></div>
-          <p class="chart-caption">Сводки пересчитываются по текущему ручному курсу. Базовые суммы и бюджеты остаются в KZT.</p>
-          <div class="formgrid section-gap"><div class="field">
-            <label for="starting-section">Раздел при запуске</label>
-            <select id="starting-section"><option value="last">Последний открытый раздел</option><option value="overview">Обзор</option><option value="transactions">Операции</option><option value="budgets">Бюджет</option><option value="export">Экспорт</option><option value="settings">Настройки</option><option value="import">Импорт</option><option value="guide">Как пользоваться и примеры</option><option value="about">О проекте</option></select>
-            <small class="chart-caption">Выберите раздел, который будет открываться при следующем запуске.</small></div>
-            <label class="field settings-toggle" for="compact-mode">
-              <span>Компактный вид</span>
-              <input id="compact-mode" type="checkbox">
-              <small class="chart-caption">Уменьшает отступы карточек и высоту строк таблиц.</small>
-            </label>
+        <div class="toolbar-right">
+          <div class="seg" id="langSeg">
+            <button type="button" data-lang="ru" class="active">RU</button>
+            <button type="button" data-lang="kk">KK</button>
+            <button type="button" data-lang="en">EN</button>
           </div>
-          <div id="settings-message" class="msg" role="status" aria-live="polite"></div>
-        </article>
-        <article class="panel section-gap"><h2>Курс к KZT за 1 единицу</h2>
-          <p class="chart-caption">Курс вручную фиксируется в каждой новой операции; прошлые суммы не пересчитываются.</p>
-          <form id="fx-rate-form" class="formgrid section-gap">
-            <div class="field"><label for="fx-currency">Валюта</label>
-              <select id="fx-currency"><option value="KZT" selected>KZT</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="RUB">RUB</option><option value="GBP">GBP</option><option value="CNY">CNY</option><option value="JPY">JPY</option><option value="CHF">CHF</option><option value="CAD">CAD</option><option value="AUD">AUD</option><option value="AED">AED</option><option value="TRY">TRY</option></select></div>
-            <div class="field"><label for="fx-rate-setting">Курс к KZT за 1 единицу</label>
-              <input id="fx-rate-setting" inputmode="decimal" required></div>
-            <div class="wide"><button class="btn primary" type="submit">Сохранить курс</button>
-              <div id="fx-rate-message" class="msg" role="status" aria-live="polite"></div></div>
-          </form>
-          <div id="exchange-rate-list" class="tablewrap"></div>
-        </article>
-        <article class="panel section-gap"><h2>Установить приложение</h2>
-          <p class="chart-caption">Установите Qarzhy через меню браузера и добавьте приложение на главный экран.</p>
-          <button id="pwa-install" class="btn secondary" type="button" hidden>Установить приложение</button>
-        </article></section><section class="tab-panel" id="tab-import" data-tab-panel="import" hidden>
-        <article class="panel"><div class="panel-title"><span class="icon">⇧</span>
-          <h2>Импорт операций из CSV</h2></div>
-          <p class="export-copy">Выберите CSV, сопоставьте колонки даты, типа и суммы, проверьте строки в предварительном списке и подтвердите импорт. Файл разбирается в браузере на этом устройстве.</p>
-          <p class="chart-caption">Выберите CSV-файл, чтобы сопоставить колонки и просмотреть строки. Выберите CSV → сопоставьте колонки → проверьте строки → подтвердите импорт. Профили Kaspi/Freedom помогают подобрать заголовки.</p>
-          <div class="formgrid section-gap">
-            <div class="field"><label for="import-profile">Профиль сопоставления</label>
-              <select id="import-profile"><option value="generic">Универсальный CSV</option>
-                <option value="kaspi">Kaspi — профиль сопоставления</option>
-                <option value="freedom">Freedom — профиль сопоставления</option></select></div>
-            <div class="field"><label for="import-file">Выбрать CSV-файл</label>
-              <input id="import-file" type="file" accept=".csv,text/csv"></div>
+          <button type="button" class="icon-btn" id="btnPrivacy" title="Скрыть суммы">👁</button>
+          <button type="button" class="icon-btn" id="btnTheme" title="Тема">🌓</button>
+        </div>
+      </div>
+
+      <div class="period-row">
+        <select id="monthSelect"></select>
+        <select id="yearSelect"></select>
+        <button type="button" class="btn active" id="btnComparePrev" data-i18n="vs_prev">С прош. мес.</button>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn btn-accent" id="btnDemo" data-i18n="demo_btn">Демо</button>
+        <button type="button" class="btn btn-danger" id="btnReset" data-i18n="reset_btn">Сброс</button>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 1: ОБЗОР -->
+    <section class="tab-pane active" id="tab-overview">
+      <div class="kpi-grid">
+        <div class="card">
+          <div class="kpi-lbl" data-i18n="income">Доход</div>
+          <div class="kpi-val inc secret" id="kpiIncome">0 ₸</div>
+          <div class="kpi-sub secret" id="kpiIncomeDiff">—</div>
+        </div>
+        <div class="card">
+          <div class="kpi-lbl" data-i18n="expense">Расход</div>
+          <div class="kpi-val exp secret" id="kpiExpense">0 ₸</div>
+          <div class="kpi-sub secret" id="kpiExpenseDiff">—</div>
+        </div>
+      </div>
+
+      <div class="card balance-card">
+        <div class="kpi-lbl" data-i18n="balance_savings">Баланс и норма сбережений</div>
+        <div class="kpi-val secret" id="kpiBalance">0 ₸</div>
+        <div class="kpi-sub secret" id="kpiSavings">Норма сбережений: 0% · 0 опер.</div>
+      </div>
+
+      <div class="card">
+        <div class="section-title"><span data-i18n="forecast_title">Прогноз конца месяца</span></div>
+        <div class="forecast-grid" id="forecastBox"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title"><span data-i18n="donut_title">Структура расходов</span></div>
+        <div class="donut-wrap">
+          <div id="donutBox"></div>
+          <div id="categoryBars" class="bars"></div>
+        </div>
+        <div id="donutTooltip" class="chart-tooltip"><span>Нажмите на сегмент диаграммы для деталей</span></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title"><span data-i18n="trend_title">Динамика за 6 месяцев</span></div>
+        <div id="trendBox" class="trend-grid"></div>
+        <div id="trendTooltip" class="chart-tooltip"><span>Нажмите на столбец месяца для сравнения</span></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <span>Симулятор «Что если?» · 50-30-20</span>
+          <button type="button" class="btn btn-accent btn-sm" id="btnApplySimPlan">Применить план</button>
+        </div>
+        <div class="form-grid">
+          <div class="form-row">
+            <div>
+              <label for="simReserveInput">Резервный фонд (KZT)</label>
+              <input id="simReserveInput" type="text" inputmode="decimal" value="900000" />
+            </div>
+            <div>
+              <label for="simShockPct">Сценарий расходов (%)</label>
+              <select id="simShockPct">
+                <option value="-15">Экономия −15%</option>
+                <option value="0" selected>Базовый (0%)</option>
+                <option value="15">Рост +15%</option>
+                <option value="30">Стресс +30%</option>
+              </select>
+            </div>
           </div>
-          <div id="import-mappings" class="section-gap" hidden>
-            <h3>Сопоставление колонок</h3>
-            <div id="import-columns" class="import-mapping-grid"></div>
-            <div class="buttons"><button class="btn primary" id="import-preview" type="button">Проверить колонки и показать строки</button></div>
-            <div id="import-preview-message" class="msg" role="status" aria-live="polite"></div>
-            <div id="import-preview-summary" class="chart-caption"></div>
-            <div class="tablewrap"><table><thead><tr>
-              <th>Строка</th><th>Статус</th>
-              <th>Дата операции</th><th>Доход / расход</th>
-              <th>Сумма</th><th>Категория Qarzhy</th>
-              <th>Ошибка</th></tr></thead><tbody id="import-rows"></tbody></table></div>
-            <div class="buttons"><button class="btn primary" id="import-commit" type="button" disabled>Импортировать выбранные строки</button>
-              <span id="import-selected-count" class="chart-caption"></span></div>
-            <div id="import-result" class="msg" role="status" aria-live="polite"></div>
+          <div id="simResults" class="sim-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 2: ОПЕРАЦИИ -->
+    <section class="tab-pane" id="tab-tx">
+      <div class="card">
+        <div class="section-title">
+          <span id="txFormTitle">Добавить операцию</span>
+          <button type="button" class="btn btn-sm" id="btnCancelEdit" style="display:none;">Отмена</button>
+        </div>
+        <form id="txForm" class="form-grid">
+          <div class="form-row">
+            <div>
+              <label>Тип</label>
+              <select id="txKind">
+                <option value="expense">Расход</option>
+                <option value="income">Доход</option>
+              </select>
+            </div>
+            <div>
+              <label>Сумма</label>
+              <input id="txAmount" type="text" inputmode="decimal" placeholder="4500" required />
+            </div>
           </div>
-        </article></section><section class="tab-panel info-panel" id="tab-guide" data-tab-panel="guide" hidden><article class="panel"><div class="panel-title"><span class="icon">?</span><h2>Как пользоваться</h2></div><p>Основные действия в Qarzhy KZ:</p><ol class="guide-list"><li>Добавление операции. Откройте «Операции», выберите доход или расход, заполните сумму, категорию и дату, затем нажмите «Сохранить». Запись появится в списке, а итоги обновятся на вкладке «Обзор».</li><li>Месячный план. В разделе «Бюджет» выберите месяц, статью, центр затрат и лимит. Сохраните план, чтобы сравнивать его с фактическими расходами.</li><li>Импорт CSV. Выберите файл, сопоставьте колонки даты, типа и суммы, проверьте предварительный список и подтвердите импорт. Профили Kaspi/Freedom помогают подобрать заголовки.</li><li>Отчёт. Выберите месяц в верхней части страницы, затем откройте «Экспорт» и скачайте CSV или книгу Excel. В Excel есть сводка, операции и план-факт.</li><li>Валюта. В «Настройках» задайте курс вручную. Для новой операции сохранится её исходная сумма и курс; базовые итоги и планы считаются в KZT.</li><li>Шаблон операции. В «Операциях» заполните поля, введите имя шаблона и нажмите «Сохранить шаблон». Выберите его и нажмите «Применить», проверьте новую форму и сохраните операцию.</li><li>Настройки. Выберите раздел для следующего запуска, компактный вид и валюту сводки. Эти параметры сохраняются в браузере.</li><li>Мобильный интерфейс и FAQ. Интерфейс адаптируется к экрану телефона. Сценарный модуль FAQ подготовлен к подключению и не имеет доступа к финансовой базе.</li></ol><h3>Пример от записи до сводки</h3><p>Добавьте расход 4 500 KZT в категории «Еда», назначьте центр «Операции» и сохраните. На вкладке «Обзор» появятся месячные итоги и сводка по центрам затрат.</p></article></section><section class="tab-panel info-panel" id="tab-about" data-tab-panel="about" hidden><article class="panel"><div class="panel-title"><span class="icon">Q</span><h2>О проекте</h2></div><p>Qarzhy KZ — финансово-бюджетное приложение по теме №11 «Enterprise Resource Planning (ERP) Module». Оно связывает операции, месячные планы и отчёты в одном рабочем процессе.</p><h3>Что входит в проект</h3><p>Приложение включает учёт доходов и расходов, категории и центры затрат, месячный план-факт, график движения денежных средств, копирование бюджета прошлого месяца, ручные курсы валют, шаблоны операций, импорт CSV с проверкой, экспорт CSV/XLSX и резервное копирование данных в JSON.</p><h3>Данные и безопасный ввод</h3><p>Данные сохраняются только в локальном хранилище этого браузера на этом устройстве. Они не синхронизируются и доступны всем, у кого есть доступ к этому профилю браузера. В версии GitHub Pages нет входа и серверной проверки пользователя Telegram. Скачивайте JSON-резервную копию и не используйте общий или публичный компьютер.</p><h3>Технологии и код</h3><p>Технологии: HTML, CSS и JavaScript; данные хранятся в локальном хранилище браузера.</p><p>В коде применены Factory, Repository, Strategy, State, Decorator и Observer; у каждого паттерна есть конкретная точка использования.</p><h3>Мобильный интерфейс и FAQ</h3><p>Интерфейс адаптируется к экрану телефона. Сценарный модуль FAQ подготовлен к подключению и не имеет доступа к финансовой базе.</p><p class="copyright">© 2026 Qarzhy KZ. Учебный проект.</p></article></section>
+          <div class="chips" id="amountPresets">
+            <button type="button" class="chip" data-amt="4500">4 500 ₸</button>
+            <button type="button" class="chip" data-amt="10000">10 000 ₸</button>
+            <button type="button" class="chip" data-amt="25000">25 000 ₸</button>
+            <button type="button" class="chip" data-amt="50000">50 000 ₸</button>
+          </div>
+          <div class="form-row">
+            <div>
+              <label>Валюта</label>
+              <select id="txCurrency">
+                <option value="KZT">KZT</option>
+                <option value="USD">USD</option>
+                <option value="EUR">EUR</option>
+                <option value="RUB">RUB</option>
+              </select>
+            </div>
+            <div>
+              <label>Курс к KZT</label>
+              <input id="txFxRate" type="text" inputmode="decimal" value="1" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label>Категория</label>
+              <select id="txCategory"></select>
+            </div>
+            <div>
+              <label>Центр затрат</label>
+              <select id="txCenter"></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label>Дата</label>
+              <input id="txDate" type="date" required />
+            </div>
+            <div>
+              <label>Комментарий</label>
+              <input id="txDesc" type="text" maxlength="120" placeholder="Обед, такси..." />
+            </div>
+          </div>
+          <div class="form-row">
+            <button type="submit" class="btn btn-primary" id="btnSaveTx">Сохранить</button>
+            <button type="button" class="btn" id="btnSaveTemplate">В шаблоны</button>
+          </div>
+        </form>
+        <div id="templateChips" class="chips" style="margin-top:10px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title"><span>Операции за месяц</span></div>
+        <div class="form-grid" style="margin-bottom:10px;">
+          <input id="txSearch" type="search" placeholder="Поиск по комментарию или категории..." />
+          <div class="form-row">
+            <select id="txFilterKind">
+              <option value="">Все типы</option>
+              <option value="expense">Расходы</option>
+              <option value="income">Доходы</option>
+            </select>
+            <select id="txFilterCenter">
+              <option value="">Все центры</option>
+            </select>
+          </div>
+        </div>
+        <div id="txList" class="tx-list"></div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 3: БЮДЖЕТЫ -->
+    <section class="tab-pane" id="tab-budgets">
+      <div class="card">
+        <div class="section-title">
+          <span>Лимит бюджета (План-Факт)</span>
+          <button type="button" class="btn btn-accent btn-sm" id="btnCopyPrevBudgets">Копировать прош. мес.</button>
+        </div>
+        <form id="budgetForm" class="form-grid">
+          <div class="form-row">
+            <div>
+              <label>Категория расхода</label>
+              <select id="budCategory"></select>
+            </div>
+            <div>
+              <label>Центр затрат</label>
+              <select id="budCenter"></select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label>Лимит (KZT)</label>
+              <input id="budAmount" type="text" inputmode="decimal" placeholder="60000" required />
+            </div>
+            <div style="display:flex;align-items:flex-end;">
+              <button type="submit" class="btn btn-primary" style="width:100%;">Сохранить лимит</button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="section-title"><span>Статусы по лимитам</span></div>
+        <div id="budgetList" class="tx-list"></div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 4: ЕЩЁ (ИМПОРТ ВЫПИСОК, ЭКСПОРТ, НАСТРОЙКИ) -->
+    <section class="tab-pane" id="tab-more">
+      <div class="card">
+        <div class="section-title"><span>Импорт банковских выписок</span></div>
+        <div class="form-grid">
+          <div class="form-row">
+            <div>
+              <label>Банковский профиль</label>
+              <select id="bankProfile">
+                <option value="auto">Автоопределение</option>
+                <option value="kaspi">Kaspi Gold (CSV)</option>
+                <option value="halyk">Halyk Bank (CSV)</option>
+                <option value="forte">ForteBank (CSV)</option>
+                <option value="freedom">Freedom Finance (CSV)</option>
+              </select>
+            </div>
+            <div>
+              <label>Файл (CSV / OFX / QIF / PDF)</label>
+              <input id="statementFile" type="file" accept=".csv,.txt,.ofx,.qfx,.qif,.mt940,.pdf" />
+            </div>
+          </div>
+          <textarea id="statementRaw" rows="4" placeholder="Вставьте CSV/OFX/QIF строки или загрузите файл..."></textarea>
+          <div class="form-row">
+            <button type="button" class="btn btn-accent" id="btnPreviewImport">Проверить (SHA-256)</button>
+            <button type="button" class="btn btn-primary" id="btnCommitImport">Импортировать</button>
+          </div>
+          <div id="importPreviewBox"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title"><span>Экспорт и бэкап</span></div>
+        <div class="form-row">
+          <button type="button" class="btn" id="btnExportCsv">CSV (BOM + защита)</button>
+          <button type="button" class="btn" id="btnExportXls">XLS-отчёт</button>
+        </div>
+        <div class="form-row" style="margin-top:8px;">
+          <button type="button" class="btn" id="btnBackupJson">Бэкап JSON</button>
+          <label class="btn" style="margin:0;cursor:pointer;">
+            Восстановить JSON
+            <input type="file" id="restoreJsonInput" accept=".json" style="display:none;" />
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title"><span>Центры затрат и курсы валют</span></div>
+        <div class="form-row" style="margin-bottom:10px;">
+          <input id="newCenterInput" type="text" maxlength="40" placeholder="Новый центр затрат..." />
+          <button type="button" class="btn btn-primary" id="btnAddCenter">Добавить</button>
+        </div>
+        <div class="form-row">
+          <div>
+            <label>Валюта</label>
+            <select id="fxCurrencySelect">
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+              <option value="RUB">RUB</option>
+            </select>
+          </div>
+          <div>
+            <label>Курс к KZT</label>
+            <input id="fxRateInput" type="text" inputmode="decimal" placeholder="495" />
+          </div>
+        </div>
+        <button type="button" class="btn" id="btnSaveFx" style="margin-top:8px;width:100%;">Сохранить курс</button>
+      </div>
+    </section>
   </main>
+
+  <button type="button" class="fab" id="fabAdd" title="Быстрое добавление">+</button>
+
+  <nav class="bottom-nav">
+    <button type="button" class="nav-btn active" data-tab="overview">
+      <span class="ico">📊</span>
+      <span class="lbl" data-i18n="nav_overview">Обзор</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="tx">
+      <span class="ico">🧾</span>
+      <span class="lbl" data-i18n="nav_tx">Операции</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="budgets">
+      <span class="ico">🎯</span>
+      <span class="lbl" data-i18n="nav_budgets">Бюджеты</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="more">
+      <span class="ico">⚙️</span>
+      <span class="lbl" data-i18n="nav_more">Ещё</span>
+    </button>
+  </nav>
+
+  <!-- Модальное окно подтверждения Да / Нет и выбора Демо / Сброс -->
+  <div class="sheet" id="actionSheet" role="dialog" aria-modal="true">
+    <div class="sheet-box form-grid">
+      <div class="section-title" style="margin:0;">
+        <span id="actionTitle">Подтверждение</span>
+        <button type="button" class="icon-btn" id="btnCloseAction">✕</button>
+      </div>
+      <div id="actionBody" class="confirm-banner"></div>
+      <div id="actionExtra" class="form-grid"></div>
+      <div class="form-row">
+        <button type="button" class="btn btn-primary" id="btnActionYes">Да</button>
+        <button type="button" class="btn" id="btnActionNo">Нет</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">
+    <span id="toastText"></span>
+    <button type="button" class="btn btn-sm" id="toastUndo" style="display:none;">Отменить</button>
+  </div>
+
   <script>
-    const incomeCategories=["Другое", "Зарплата"];
-    const expenseCategories=["Еда", "Жильё", "Здоровье", "Образование", "Покупки", "Развлечения", "Связь", "Транспорт"];
-    const hasTransactions=true;
-    const hasSummary=true;
-    const hasBudgets=true;
-    const hasCurrency=true;
-    const hasImport=true;
-    const hasTemplates=true;
-    const hasCenterAnalytics=true;
-    const hasDelete=true;
-    const hasEdit=true;
-    const hasRepeat=true;
-    const hasActions=hasDelete||hasEdit||hasRepeat;
-    const hasTrends=true;
-    const demoMode=false;
-    const labels={"saved": "Операция сохранена.", "budget_saved": "Лимит сохранён.", "budget_empty": "Добавьте лимит, чтобы следить за планом.", "no_transactions": "В этом месяце пока нет операций.", "no_categories": "За этот месяц расходов пока нет.", "no_previous_month": "Нет данных за прошлый месяц", "last_month": "Расходы в прошлом месяце", "income": "Доходы за месяц", "expense": "Расходы за месяц", "amount": "Сумма, ₸", "comparison_hint": "Сравнение появится после добавления данных за оба месяца.", "income_kind": "Доход", "expense_kind": "Расход", "delete": "Удалить", "confirm_delete": "Удалить эту операцию?", "budget_normal": "В пределах лимита", "budget_warning": "Приближение к лимиту", "budget_exceeded": "Лимит превышен", "edit": "Изменить", "cancel": "Отмена", "update": "Обновить", "editing": "Редактирование операции", "repeat": "Повторить", "repeat_transaction": "Новая операция по образцу", "repeat_hint": "Проверьте дату и сумму перед сохранением.", "request_failed": "Не удалось выполнить действие. Проверьте данные и повторите попытку.", "save": "Сохранить", "add_transaction": "Добавить операцию", "nav_overview": "Обзор", "nav_transactions": "Операции", "nav_budgets": "Бюджет", "nav_export": "Экспорт", "export_title": "Экспорт отчёта", "export_description": "Книга Excel содержит сводку за выбранный месяц и полный список операций с оформлением и фильтрами.", "export_xlsx": "Скачать Excel (.xlsx)", "export_csv": "Скачать CSV", "theme_dark": "Тёмная тема", "theme_light": "Светлая тема", "cost_center": "Центр затрат", "budget_cost_center": "Центр затрат", "cost_center_summary": "План-факт по центрам затрат", "plan_fact": "План-факт по статьям и центрам", "plan": "План", "fact": "Факт", "remaining": "Остаток", "overrun": "Перерасход", "variance": "Отклонение", "no_plan": "План не задан", "plan_fact_empty": "Нет плановых или фактических расходов.", "budget_not_planned": "Для этой статьи и центра план не задан", "column_center": "Центр", "cashflow_title": "Денежный поток по дням", "cashflow_empty": "В этом месяце пока нет движений.", "budget_copy_previous": "Скопировать план прошлого месяца", "budget_copy_confirm": "Скопировать планы прошлого месяца в выбранный? Существующие планы останутся без изменений.", "budget_copy_done": "Скопировано планов", "budget_copy_skipped": "уже были — оставлены без изменений", "budget_copy_none": "В прошлом месяце планов нет.", "search_operations": "Поиск операций", "search_placeholder": "Категория или комментарий", "filter_type": "Тип", "all_types": "Все типы", "all_centers": "Все центры", "all_categories": "Все категории", "no_matches": "Нет операций, подходящих под фильтры.", "date_day": "День", "date_month": "Месяц", "date_year": "Год", "date_invalid": "Выберите корректную дату.", "templates": "Шаблоны операций", "template_select": "Выберите шаблон", "template_none": "Сохранённых шаблонов пока нет.", "template_apply": "Заполнить форму", "template_save": "Сохранить поля как шаблон", "template_delete": "Удалить шаблон", "template_name_prompt": "Название шаблона", "template_saved": "Шаблон сохранён.", "template_deleted": "Шаблон удалён.", "template_name_required": "Введите название шаблона.", "template_name_duplicate": "Шаблон с таким названием уже есть.", "template_name_too_long": "Название шаблона не должно быть длиннее 60 символов.", "template_delete_confirm": "Удалить выбранный шаблон?", "default_section": "Раздел при запуске", "default_section_help": "Выберите раздел, который будет открываться при следующем запуске.", "default_section_last": "Последний открытый раздел", "compact_mode": "Компактный вид", "compact_mode_help": "Уменьшает отступы карточек и высоту строк таблиц.", "settings_saved": "Настройка сохранена.", "nav_import": "Импорт", "nav_settings": "Настройки", "currency": "Валюта", "source_currency": "Валюта операции", "display_currency": "Валюта отображения", "display_currency_help": "Сводки пересчитываются по текущему ручному курсу. Базовые суммы и бюджеты остаются в KZT.", "fx_rate": "Курс к KZT за 1 единицу", "fx_rate_help": "Курс вручную фиксируется в каждой новой операции; прошлые суммы не пересчитываются.", "save_fx_rate": "Сохранить курс", "fx_rate_saved": "Курс сохранён.", "import_title": "Импорт операций из CSV", "import_help": "Выберите CSV, сопоставьте колонки даты, типа и суммы, проверьте строки в предварительном списке и подтвердите импорт. Файл разбирается в браузере на этом устройстве.", "import_profile": "Профиль сопоставления", "import_generic": "Универсальный CSV", "import_kaspi": "Kaspi — профиль сопоставления", "import_freedom": "Freedom — профиль сопоставления", "import_choose_file": "Выбрать CSV-файл", "import_mapping": "Сопоставление колонок", "import_date": "Дата операции", "import_type": "Доход / расход", "import_amount": "Сумма", "import_description": "Описание", "import_category": "Категория Qarzhy", "import_currency": "Валюта", "import_fx_rate": "Курс KZT", "import_center": "Центр затрат", "required_field": "Заполните это поле.", "import_column_fallback": "Колонка {number}", "import_reference": "ID / номер операции", "import_preview": "Проверить колонки и показать строки", "import_commit": "Импортировать выбранные строки", "import_selected": "Выбрано строк", "import_status": "Статус", "import_row": "Строка", "import_error": "Ошибка", "import_valid": "Готово", "import_duplicate": "Возможный дубль", "import_summary": "Результат импорта", "import_results": "Строк добавлено", "import_duplicates": "Дубли пропущены", "import_errors": "Ошибки", "import_no_rows": "В файле нет строк для предварительной проверки.", "import_size_limit": "Максимальный размер файла — 1 МБ.", "import_row_limit": "За раз можно обработать не более 500 строк.", "import_preset_warning": "Выберите CSV → сопоставьте колонки → проверьте строки → подтвердите импорт. Профили Kaspi/Freedom помогают подобрать заголовки.", "import_force_duplicate": "Импортировать дубль", "page_report": "Страница {page} из {pages} · всего операций: {total}", "page_previous": "Назад", "page_next": "Далее", "page_size": "Строк на странице", "install_app": "Установить приложение", "install_hint": "Установите Qarzhy через меню браузера и добавьте приложение на главный экран.", "select_mapping": "Выберите колонку", "import_confirm": "Добавить выбранные строки в локальную базу Qarzhy KZ?", "import_done": "Импорт завершён", "import_csv_only": "Выберите CSV-файл, чтобы сопоставить колонки и просмотреть строки.", "csv_original_amount": "Исходная сумма", "csv_currency": "Валюта", "csv_fx_rate": "Курс KZT за 1 единицу", "csv_amount_kzt": "Сумма, KZT", "demo_open": "Открыть демо", "demo_banner": "Демонстрационный режим", "demo_banner_description": "Здесь показаны учебные примеры. Изменения сохраняются только в отдельной демонстрационной базе и не попадут в вашу рабочую базу.", "demo_return": "Вернуться к своим данным", "demo_reset": "Сбросить примеры", "demo_reset_confirm": "Вернуть демонстрационные данные к исходному набору? Изменения в рабочей базе не затрагиваются.", "demo_reset_done": "Демонстрационные примеры восстановлены.", "onboarding_title": "Начните с первой операции", "onboarding_text": "Добавьте первую операцию. Данные останутся в этом браузере и не будут синхронизироваться между устройствами.", "onboarding_add": "Добавить операцию", "drawer_open": "Открыть меню", "drawer_close": "Закрыть меню", "drawer_title": "Разделы", "nav_guide": "Как пользоваться и примеры", "nav_about": "О проекте", "guide_title": "Как пользоваться", "guide_intro": "Основные действия в Qarzhy KZ:", "guide_example_title": "Пример от записи до сводки", "guide_example": "Добавьте расход 4 500 KZT в категории «Еда», назначьте центр «Операции» и сохраните. На вкладке «Обзор» появятся месячные итоги и сводка по центрам затрат.", "guide_transaction": "Добавление операции. Откройте «Операции», выберите доход или расход, заполните сумму, категорию и дату, затем нажмите «Сохранить». Запись появится в списке, а итоги обновятся на вкладке «Обзор».", "guide_budget": "Месячный план. В разделе «Бюджет» выберите месяц, статью, центр затрат и лимит. Сохраните план, чтобы сравнивать его с фактическими расходами.", "guide_import": "Импорт CSV. Выберите файл, сопоставьте колонки даты, типа и суммы, проверьте предварительный список и подтвердите импорт. Профили Kaspi/Freedom помогают подобрать заголовки.", "guide_export": "Отчёт. Выберите месяц в верхней части страницы, затем откройте «Экспорт» и скачайте CSV или книгу Excel. В Excel есть сводка, операции и план-факт.", "guide_currency": "Валюта. В «Настройках» задайте курс вручную. Для новой операции сохранится её исходная сумма и курс; базовые итоги и планы считаются в KZT.", "guide_templates": "Шаблон операции. В «Операциях» заполните поля, введите имя шаблона и нажмите «Сохранить шаблон». Выберите его и нажмите «Применить», проверьте новую форму и сохраните операцию.", "guide_settings": "Настройки. Выберите раздел для следующего запуска, компактный вид и валюту сводки. Эти параметры сохраняются в браузере.", "guide_mobile": "Мобильный интерфейс и FAQ. Интерфейс адаптируется к экрану телефона. Сценарный модуль FAQ подготовлен к подключению и не имеет доступа к финансовой базе.", "about_title": "О проекте", "about_features_title": "Что входит в проект", "about_technology_title": "Технологии и код", "about_privacy_title": "Данные и безопасный ввод", "about_privacy": "Данные сохраняются только в локальном хранилище этого браузера на этом устройстве. Они не синхронизируются и доступны всем, у кого есть доступ к этому профилю браузера. В версии GitHub Pages нет входа и серверной проверки пользователя Telegram. Скачивайте JSON-резервную копию и не используйте общий или публичный компьютер.", "about_limits_title": "Мобильный интерфейс и FAQ", "about_purpose": "Qarzhy KZ — финансово-бюджетное приложение по теме №11 «Enterprise Resource Planning (ERP) Module». Оно связывает операции, месячные планы и отчёты в одном рабочем процессе.", "about_features": "Приложение включает учёт доходов и расходов, категории и центры затрат, месячный план-факт, график движения денежных средств, копирование бюджета прошлого месяца, ручные курсы валют, шаблоны операций, импорт CSV с проверкой, экспорт CSV/XLSX и резервное копирование данных в JSON.", "about_technology": "Технологии: HTML, CSS и JavaScript; данные хранятся в локальном хранилище браузера.", "about_patterns": "В коде применены Factory, Repository, Strategy, State, Decorator и Observer; у каждого паттерна есть конкретная точка использования.", "about_limits": "Интерфейс адаптируется к экрану телефона. Сценарный модуль FAQ подготовлен к подключению и не имеет доступа к финансовой базе.", "about_copyright": "© 2026 Qarzhy KZ. Учебный проект.", "categories": {"Здоровье": "Здоровье", "Зарплата": "Зарплата", "Образование": "Образование", "Транспорт": "Транспорт", "Покупки": "Покупки", "Жильё": "Жильё", "Другое": "Другое", "Связь": "Связь", "Развлечения": "Развлечения", "Еда": "Еда"}, "cost_centers": {"Общие": "Общие", "Администрация": "Администрация", "Продажи": "Продажи", "Операции": "Операции"}, "currency_minor_units": {"KZT": 2, "USD": 2, "EUR": 2, "RUB": 2, "GBP": 2, "CNY": 2, "JPY": 0, "CHF": 2, "CAD": 2, "AUD": 2, "AED": 2, "TRY": 2}, "exchange_rates": {"KZT": "1"}, "demo_descriptions": {"Учебный пример: доход": "Учебный пример: доход", "Учебный пример: жильё": "Учебный пример: жильё", "Учебный пример: продукты": "Учебный пример: продукты", "Учебный пример: поездки": "Учебный пример: поездки", "Учебный пример: покупка в USD": "Учебный пример: покупка в USD", "Учебный пример: дополнительный доход": "Учебный пример: дополнительный доход", "Учебный пример: досуг в EUR": "Учебный пример: досуг в EUR"}};
-    const language="ru";
-    const currencyMinorUnits={"KZT": 2, "USD": 2, "EUR": 2, "RUB": 2, "GBP": 2, "CNY": 2, "JPY": 0, "CHF": 2, "CAD": 2, "AUD": 2, "AED": 2, "TRY": 2};
-    const initialRates={"KZT": "1"};
-    const allCurrencies=["KZT", "USD", "EUR", "RUB", "GBP", "CNY", "JPY", "CHF", "CAD", "AUD", "AED", "TRY"];
-    const $=id=>document.getElementById(id);
-    function updateRequiredFieldValidity(field){
-      field.setCustomValidity(field.required&&field.validity.valueMissing?labels.required_field:'');
-    }
-    function refreshRequiredFieldValidity(root=document){
-      root.querySelectorAll('input:not([type="hidden"]),select').forEach(updateRequiredFieldValidity);
-    }
-    function localizeRequiredFieldValidation(root=document){
-      root.querySelectorAll('input:not([type="hidden"]),select').forEach(field=>{
-        if(field.dataset.localizedRequiredValidation)return;
-        field.dataset.localizedRequiredValidation='true';
-        const update=()=>updateRequiredFieldValidity(field);
-        field.addEventListener('input',update);
-        field.addEventListener('change',update);
-      });
-      refreshRequiredFieldValidity(root);
-    }
-    localizeRequiredFieldValidation();
-    let editingId=null;
-    let currentTransactions=[];
-    let currentCostCenters=[];
-    let importCsvRows=[];
-    let importRows=[];
-    let importPreview=[];
-    let currentRates={...initialRates};
-    let displayCurrency=localStorage.getItem('qarzhy-display-currency')||'KZT';
-    if(!currentRates[displayCurrency])displayCurrency='KZT';
-    let currentPage=1;let currentPages=1;let currentTotal=0;let pageSize=50;let searchTimer=null;
-    const locale=language==='kk'?'kk-KZ':language==='en'?'en-KZ':'ru-KZ';
-    const money=(tiyn,currency=displayCurrency)=>{
-      const rate=Number(currentRates[currency]||1);
-      return new Intl.NumberFormat(locale,{style:'currency',currency}).format((tiyn/100)/rate);
-    };
-    const originalMoney=(minor,currency)=>new Intl.NumberFormat(locale,{style:'currency',currency})
-      .format(minor/(10**(currencyMinorUnits[currency]||2)));
-    function formattedDate(value){
-      const [year,number,day]=String(value||'').split('-').map(Number);
-      if(!year||!number||!day)return value||'—';
-      return new Intl.DateTimeFormat(locale,{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})
-        .format(new Date(Date.UTC(year,number-1,day)));
-    }
-    const today=new Date();const localToday=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString();
-    const month=$('month');const monthNumber=$('month-number');const monthYear=$('month-year');
-    function setMonth(value){
-      const [year,number]=String(value||'').split('-');
-      monthYear.value=year||'';monthNumber.value=number||'';month.value=year&&number?`${year}-${number}`:'';
-    }
-    function syncMonth(){
-      const number=monthNumber.value;const year=monthYear.value;
-      month.value=number&&year?`${year}-${number}`:'';
-    }
-    setMonth(localToday.slice(0,7));
-    const occurredOn=$('occurred_on');const occurredDay=$('occurred-day');
-    const occurredMonth=$('occurred-month');const occurredYear=$('occurred-year');
-    function syncOccurredOn(){
-      const day=Number(occurredDay.value);const number=Number(occurredMonth.value);
-      const year=Number(occurredYear.value);const complete=Boolean(occurredDay.value&&occurredMonth.value&&occurredYear.value);
-      const parsed=complete?new Date(Date.UTC(year,number-1,day)):null;
-      const valid=!complete||(parsed.getUTCFullYear()===year&&parsed.getUTCMonth()===number-1&&parsed.getUTCDate()===day);
-      occurredDay.setCustomValidity(!occurredDay.value?labels.required_field:complete&&!valid?labels.date_invalid:'');
-      occurredMonth.setCustomValidity(occurredMonth.value?'':labels.required_field);
-      occurredYear.setCustomValidity(occurredYear.value?'':labels.required_field);
-      occurredOn.value=valid&&complete?`${year}-${String(number).padStart(2,'0')}-${String(day).padStart(2,'0')}`:'';
-    }
-    function setOccurredOn(value){
-      const match=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value||''));
-      occurredYear.value=match?match[1]:'';
-      occurredMonth.value=match?match[2]:'';
-      occurredDay.value=match?String(Number(match[3])):'';
-      syncOccurredOn();
-    }
-    setOccurredOn(localToday.slice(0,10));
-    const savedLanguage=localStorage.getItem('qarzhy-language');
-    const languagePages={ru:'./index.html',en:'./index-en.html',kk:'./index-kk.html'};
-    if(savedLanguage&&languagePages[savedLanguage]&&document.documentElement.lang!==savedLanguage){
-      location.replace(languagePages[savedLanguage]);
-    }
-    $('language').addEventListener('change',event=>{
-      localStorage.setItem('qarzhy-language',event.target.value);
-      location.href=languagePages[event.target.value]||'./index.html';
-    });
-    const themeButton=$('theme-toggle');
-    function updateThemeButton(){
-      const isDark=document.documentElement.dataset.theme==='dark';
-      themeButton.textContent=isDark?labels.theme_light:labels.theme_dark;
-      themeButton.setAttribute('aria-pressed',String(isDark));
-    }
-    const preferredTheme=localStorage.getItem('qarzhy-theme');
-    if(preferredTheme==='dark'||preferredTheme==='light')document.documentElement.dataset.theme=preferredTheme;
-    updateThemeButton();
-    themeButton.addEventListener('click',()=>{
-      const nextTheme=document.documentElement.dataset.theme==='dark'?'light':'dark';
-      document.documentElement.dataset.theme=nextTheme;
-      localStorage.setItem('qarzhy-theme',nextTheme);
-      updateThemeButton();
-    });
-    const drawerLinks=[...document.querySelectorAll('[data-drawer-target]')];
-    function activateTab(key){
-      drawerLinks.forEach(link=>{
-        if(link.dataset.drawerTarget===key)link.setAttribute('aria-current','page');
-        else link.removeAttribute('aria-current');
-      });
-      document.querySelectorAll('[data-tab-panel]').forEach(panel=>{
-        panel.hidden=panel.dataset.tabPanel!==key;
-      });
-      localStorage.setItem('qarzhy-active-tab',key);
-    }
-    const drawer=$('app-drawer');
-    const drawerToggle=$('drawer-toggle');
-    const drawerOverlay=$('drawer-overlay');
-    const drawerBackground=[...document.querySelectorAll('body > header,body > main,body > .demo-banner')];
-    let focusBeforeDrawer=null;
-    function setDrawerOpen(open){
-      if(open)focusBeforeDrawer=document.activeElement;
-      drawer.hidden=!open;drawerOverlay.hidden=!open;
-      drawerBackground.forEach(section=>{
-        section.inert=open;
-        if(open)section.setAttribute('aria-hidden','true');
-        else section.removeAttribute('aria-hidden');
-      });
-      drawerToggle.setAttribute('aria-expanded',String(open));
-      if(open){
-        (drawer.querySelector('[aria-current="page"]')||drawer.querySelector('button'))?.focus();
-      }else if(focusBeforeDrawer)focusBeforeDrawer.focus();
-    }
-    drawerToggle.addEventListener('click',()=>setDrawerOpen(drawer.hidden));
-    $('drawer-close').addEventListener('click',()=>setDrawerOpen(false));
-    drawerOverlay.addEventListener('click',()=>setDrawerOpen(false));
-    drawer.addEventListener('click',event=>{
-      const target=event.target.closest('[data-drawer-target]');
-      if(!target)return;
-      activateTab(target.dataset.drawerTarget);
-      setDrawerOpen(false);
-    });
-    drawer.addEventListener('keydown',event=>{
-      if(event.key!=='Tab')return;
-      const focusable=[...drawer.querySelectorAll('button:not([disabled]),a[href],select,input')];
-      if(!focusable.length)return;
-      if(event.shiftKey&&document.activeElement===focusable[0]){
-        event.preventDefault();focusable[focusable.length-1].focus();
-      }else if(!event.shiftKey&&document.activeElement===focusable[focusable.length-1]){
-        event.preventDefault();focusable[0].focus();
-      }
-    });
-    document.addEventListener('keydown',event=>{
-      if(event.key==='Escape'&&!drawer.hidden)setDrawerOpen(false);
-    });
-    if($('onboarding-add'))$('onboarding-add').addEventListener('click',()=>activateTab('transactions'));
-    if(demoMode)$('demo-reset').addEventListener('click',async()=>{
-      if(!confirm(labels.demo_reset_confirm))return;
-      const message=$('demo-reset-message');message.textContent='';
-      try{
-        await request('/api/demo/reset',{method:'POST',
-          headers:{'Content-Type':'application/json'},body:'{}'});
-        message.textContent=labels.demo_reset_done;
-        await refresh();
-      }catch(error){message.textContent=error.message}
-    });
-    const savedTab=localStorage.getItem('qarzhy-active-tab')||'overview';
-    let startingSection=localStorage.getItem('qarzhy-start-section')||'last';
-    if(startingSection!=='last'&&!drawerLinks.some(link=>link.dataset.drawerTarget===startingSection))startingSection='last';
-    if($('starting-section')){
-      $('starting-section').value=startingSection;
-      $('starting-section').addEventListener('change',()=>{
-        startingSection=$('starting-section').value;
-        localStorage.setItem('qarzhy-start-section',startingSection);
-        $('settings-message').textContent=labels.settings_saved;
-      });
-    }
-    const initialTab=startingSection==='last'?savedTab:startingSection;
-    activateTab(drawerLinks.some(link=>link.dataset.drawerTarget===initialTab)?initialTab:'overview');
-    if($('compact-mode')){
-      const compactEnabled=localStorage.getItem('qarzhy-compact-mode')==='true';
-      $('compact-mode').checked=compactEnabled;
-      document.body.classList.toggle('compact',compactEnabled);
-      $('compact-mode').addEventListener('change',()=>{
-        document.body.classList.toggle('compact',$('compact-mode').checked);
-        localStorage.setItem('qarzhy-compact-mode',String($('compact-mode').checked));
-        $('settings-message').textContent=labels.settings_saved;
-      });
-    }
-    if($('display-currency'))$('display-currency').value=displayCurrency;
-    function safe(value){const el=document.createElement('span');el.textContent=value??'';return el.innerHTML}
-    function categoryName(value){return labels.categories[value]||value}
-    function centerName(value){return labels.cost_centers[value]||value}
-    function transactionDescription(value){return demoMode?(labels.demo_descriptions[value]||value):value}
-    function updateCostCenters(centers){
-      currentCostCenters=centers;
-      for(const [id,includeAll] of [['cost-center',false],['budget-cost-center',false],['transaction-center',true]]){
-        const select=$(id);if(!select)continue;
-        const selected=select.value;
-        const first=includeAll?`<option value="">${labels.all_centers}</option>`:'';
-        select.innerHTML=first+centers.map(center=>`<option value="${center.id}">${safe(centerName(center.name))}</option>`).join('');
-        if(centers.some(center=>String(center.id)===selected))select.value=selected;
-      }
-    }
-    function updateTransactionCategories(){
-      const select=$('transaction-category');if(!select)return;
-      const selected=select.value;
-      const categories=Object.keys(labels.categories).sort();
-      select.innerHTML=`<option value="">${labels.all_categories}</option>`+
-        categories.map(value=>`<option value="${safe(value)}">${safe(categoryName(value))}</option>`).join('');
-      if(categories.includes(selected))select.value=selected;
-    }
-    function renderPagination(info){
-      currentPage=info.page||1;currentPages=info.pages||1;currentTotal=info.total||0;
-      pageSize=info.page_size||pageSize;
-      if($('page-size'))$('page-size').value=String(pageSize);
-      renderTransactions();
-    }
-    function updateTransactionCurrency(loadSavedRate=true){
-      if(!$('transaction-currency'))return;
-      const code=$('transaction-currency').value;
-      const isBase=code==='KZT';
-      $('transaction-rate-field').hidden=isBase;
-      $('transaction-rate').required=!isBase;
-      $('amount-label').textContent=`${labels.amount.split(',')[0]} (${code})`;
-      if(isBase) $('transaction-rate').value='1';
-      else if(loadSavedRate) $('transaction-rate').value=currentRates[code]||'';
-      updateRequiredFieldValidity($('transaction-rate'));
-    }
-    function updateExchangeRateList(){
-      if(!$('exchange-rate-list'))return;
-      const rows=Object.entries(currentRates).sort(([a],[b])=>a==='KZT'?-1:b==='KZT'?1:a.localeCompare(b));
-      $('exchange-rate-list').innerHTML=`<table><thead><tr><th>${labels.currency}</th><th>${labels.fx_rate}</th></tr></thead>
-        <tbody>${rows.map(([code,rate])=>`<tr><td>${safe(code)}</td><td>${safe(String(rate))}</td></tr>`).join('')}</tbody></table>`;
-      const select=$('display-currency');
-      if(select){
-        const selected=displayCurrency;
-        select.innerHTML=rows.map(([code])=>`<option value="${safe(code)}">${safe(code)}</option>`).join('');
-        select.value=rows.some(([code])=>code===selected)?selected:'KZT';
-      }
-    }
-    function renderTransactions(){
-      $('transactions').innerHTML=currentTransactions.length?currentTransactions.map(row=>{
-        const description=transactionDescription(row.description);
-        return `<tr>
-        <td>${safe(formattedDate(row.occurred_on))}</td><td><span class="kind ${row.kind}">${row.kind==='income'?labels.income_kind:labels.expense_kind}</span></td>
-        <td>${safe(categoryName(row.category))}</td><td>${safe(centerName(row.cost_center))}</td>
-        <td class="desc" title="${safe(description)}">${safe(description||'—')}</td>
-        <td class="amount ${row.kind} import-amount-cell">${row.kind==='income'?'+':'−'}${originalMoney(row.original_amount_minor,row.original_currency)}
-          <small>${money(row.amount_tiyn,'KZT')} · ${row.fx_rate} KZT/${row.original_currency}</small></td>
-        ${hasActions?`<td class="action-cell"><div class="buttons">
-          ${hasRepeat?`<button class="btn secondary" data-repeat="${row.id}">${labels.repeat}</button>`:''}
-          ${hasEdit?`<button class="btn secondary" data-edit="${row.id}">${labels.edit}</button>`:''}
-          ${hasDelete?`<button class="btn danger" data-delete="${row.id}">${labels.delete}</button>`:''}
-        </div></td>`:''}</tr>`;
-      }).join('')
-        :`<tr><td colspan="${hasActions?7:6}" class="empty">${currentTotal?labels.no_matches:labels.no_transactions}</td></tr>`;
-      const report=labels.page_report.replace('{page}',String(currentPage))
-        .replace('{pages}',String(currentPages)).replace('{total}',String(currentTotal));
-      if($('page-report'))$('page-report').textContent=report;
-      if($('page-previous'))$('page-previous').disabled=currentPage<=1;
-      if($('page-next'))$('page-next').disabled=currentPage>=currentPages;
-    }
-    function renderCenterSummary(rows){
-      const maxFact=Math.max(1,...rows.map(row=>row.fact));
-      const content=rows.length?`<table><thead><tr><th>${labels.cost_center}</th>
-        <th>${labels.plan}</th><th>${labels.fact}</th><th>${labels.variance}</th></tr></thead>
-        <tbody>${rows.map(row=>`<tr><td>${safe(centerName(row.cost_center))}</td>
-        <td>${money(row.plan)}</td><td><div>${money(row.fact)}</div><div class="track">
-        <div class="bar" style="width:${Math.max(3,Math.round(row.fact/maxFact*100))}%"></div></div></td>
-        <td class="${row.variance>0?'expense':'income'}">${row.variance>0?'+':''}${money(row.variance)}</td></tr>`).join('')}</tbody></table>`
-        :`<div class="empty">${labels.plan_fact_empty}</div>`;
-      for(const id of ['cost-center-summary','budget-center-summary']){
-        if($(id))$(id).innerHTML=content;
-      }
-    }
-    function renderCashflow(rows){
-      const chart=$('cashflow-chart');
-      if(!chart)return;
-      const caption=$('cashflow-summary');
-      if(!rows.length){
-        chart.innerHTML='';
-        chart.setAttribute('aria-label',labels.cashflow_empty);
-        caption.textContent=labels.cashflow_empty;
-        return;
-      }
-      const byDate=new Map(rows.map(row=>[row.date,row]));
-      const [year,monthNumber]=month.value.split('-').map(Number);
-      const daysInMonth=new Date(year,monthNumber,0).getDate();
-      const maxValue=Math.max(1,...rows.flatMap(row=>[row.income,row.expense]));
-      const totals=rows.reduce((sum,row)=>({
-        income:sum.income+row.income,expense:sum.expense+row.expense
-      }),{income:0,expense:0});
-      const height=value=>value?Math.max(3,Math.round(value/maxValue*100)):0;
-      chart.innerHTML=Array.from({length:daysInMonth},(_,index)=>{
-        const day=String(index+1).padStart(2,'0');
-        const date=`${month.value}-${day}`;
-        const row=byDate.get(date)||{income:0,expense:0};
-        return `<div class="cashflow-day" title="${safe(date)} · ${labels.income}: ${money(row.income)} · ${labels.expense}: ${money(row.expense)}">
-          <div class="cashflow-bars" aria-hidden="true">
-            <span class="cashflow-bar income-bar" style="height:${height(row.income)}%"></span>
-            <span class="cashflow-bar expense-bar" style="height:${height(row.expense)}%"></span>
-          </div><span class="cashflow-day-label">${index+1}</span></div>`;
-      }).join('');
-      const summary=`${labels.income}: ${money(totals.income)} · ${labels.expense}: ${money(totals.expense)}`;
-      chart.setAttribute('aria-label',`${labels.cashflow_title}, ${month.value}. ${summary}`);
-      caption.textContent=summary;
-    }
-    const telegramWebApp=window.Telegram&&window.Telegram.WebApp;
-    if(telegramWebApp)telegramWebApp.ready();
-    const telegramInitData=telegramWebApp?telegramWebApp.initData:'';
-    function apiHeaders(existing={}){
-      const headers=new Headers(existing);headers.set('X-Language',language);
-      if(telegramInitData)headers.set('X-Telegram-Init-Data',telegramInitData);
-      return headers;
-    }
-    async function request(url,options={}){
-      const headers=apiHeaders(options.headers||{});
-      const response=await fetch(url,{...options,headers});let body={};
-      try{body=await response.json()}catch{}
-      if(!response.ok)throw new Error(body.error||labels.request_failed);return body;
-    }
-    async function downloadFile(url){
-      const response=await fetch(url,{headers:apiHeaders()});
-      if(!response.ok){
-        let body={};try{body=await response.json()}catch{}
-        throw new Error(body.error||labels.request_failed);
-      }
-      const disposition=response.headers.get('Content-Disposition')||'';
-      const match=disposition.match(/filename="([^"]+)"/i);
-      const anchor=document.createElement('a');
-      anchor.href=URL.createObjectURL(await response.blob());
-      anchor.download=match?match[1]:'qarzhy-download';
-      document.body.append(anchor);anchor.click();anchor.remove();
-      setTimeout(()=>URL.revokeObjectURL(anchor.href),1000);
-    }
-    for(const id of ['export','export-xlsx','backup'])if($(id))$(id).addEventListener('click',async event=>{
-      event.preventDefault();
-      try{await downloadFile($(id).href)}catch(error){showError(error)}
-    });
-    const importFields=[
-      ['occurred_on',labels.import_date,true,['date','дата','дата операции','дата и время','posting date','transaction date','operation date']],
-      ['kind',labels.import_type,true,['type','тип','тип операции','вид операции','operation type','transaction type','direction','приход/расход']],
-      ['amount',labels.import_amount,true,['amount','сумма','сумма операции','сумма транзакции','transaction amount','operation amount']],
-      ['description',labels.import_description,false,['description','описание','назначение','назначение платежа','комментарий','детали','details','note','memo']],
-      ['category',labels.import_category,false,['category','категория','статья']],
-      ['currency',labels.import_currency,false,['currency','валюта','код валюты']],
-      ['fx_rate',labels.import_fx_rate,false,['rate','курс','курс к тенге','kzt rate']],
-      ['cost_center_id',labels.import_center,false,['cost center','центр затрат','подразделение']],
-      ['external_reference',labels.import_reference,false,['reference','id','номер операции','transaction id','operation id','rrn']]
-    ];
-    function normalizeHeader(value){return String(value).normalize('NFKC').toLocaleLowerCase()
-      .replace(/[^a-zа-яё0-9]+/g,'')}
-    function detectDelimiter(line){
-      let quote=false;const counts={',':0,';':0,'\t':0};
-      for(let index=0;index<line.length;index++){
-        const char=line[index];
-        if(char==='"'&&line[index+1]==='"'){index++;continue}
-        if(char==='"'){quote=!quote;continue}
-        if(!quote&&Object.prototype.hasOwnProperty.call(counts,char))counts[char]++;
-      }
-      return Object.entries(counts).sort((a,b)=>b[1]-a[1])[0][0];
-    }
-    function parseCsv(value){
-      const source=value.replace(/^\uFEFF/,'');const firstLine=source.split(/\r?\n/,1)[0];
-      const delimiter=detectDelimiter(firstLine);const rows=[];let row=[];let cell='';let quoted=false;
-      for(let index=0;index<source.length;index++){
-        const char=source[index];
-        if(quoted&&char==='"'&&source[index+1]==='"'){cell+='"';index++;continue}
-        if(char==='"'){quoted=!quoted;continue}
-        if(!quoted&&char===delimiter){row.push(cell);cell='';continue}
-        if(!quoted&&(char==='\n'||char==='\r')){
-          if(char==='\r'&&source[index+1]==='\n')index++;
-          row.push(cell);cell='';if(row.some(part=>part.trim()))rows.push(row);row=[];continue;
+    (function () {
+      "use strict";
+
+      const DATA_KEY = "qarzhy_kz_pwa_v1";
+      const PREF_KEY = "qarzhy_kz_pref_v1";
+      const COLORS = ["#0f766e", "#2563eb", "#d97706", "#dc2626", "#7c3aed", "#059669", "#db2777", "#475569"];
+
+      const CATEGORIES = [
+        { id: "food", kind: "expense", ru: "Еда", kk: "Тамақ", en: "Food" },
+        { id: "transport", kind: "expense", ru: "Транспорт", kk: "Көлік", en: "Transport" },
+        { id: "housing", kind: "expense", ru: "Жильё", kk: "Тұрғын үй", en: "Housing" },
+        { id: "health", kind: "expense", ru: "Здоровье", kk: "Денсаулық", en: "Health" },
+        { id: "education", kind: "expense", ru: "Образование", kk: "Білім", en: "Education" },
+        { id: "shopping", kind: "expense", ru: "Покупки", kk: "Сатып алу", en: "Shopping" },
+        { id: "leisure", kind: "expense", ru: "Развлечения", kk: "Демалыс", en: "Leisure" },
+        { id: "comms", kind: "expense", ru: "Связь", kk: "Байланыс", en: "Comms" },
+        { id: "salary", kind: "income", ru: "Зарплата", kk: "Жалақы", en: "Salary" },
+        { id: "other_income", kind: "income", ru: "Другое", kk: "Басқа", en: "Other" }
+      ];
+
+      const MONTHS = {
+        ru: ["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"],
+        kk: ["Қаңтар","Ақпан","Наурыз","Сәуір","Мамыр","Маусым","Шілде","Тамыз","Қыркүйек","Қазан","Қараша","Желтоқсан"],
+        en: ["January","February","March","April","May","June","July","August","September","October","November","December"]
+      };
+
+      const MONTHS_GEN_RU = ["января","февраля","марта","апреля","мая","июня","июля","августа","сентября","октября","ноября","декабря"];
+
+      const I18N = {
+        ru: {
+          subtitle: "Алматы · Финансы, бюджет и учёт",
+          vs_prev: "С прош. мес.",
+          demo_btn: "Демо",
+          reset_btn: "Сброс",
+          income: "Доход",
+          expense: "Расход",
+          balance_savings: "Баланс и норма сбережений",
+          savings_lbl: "Норма сбережений",
+          ops_lbl: "опер.",
+          vs_prefix: "К",
+          forecast_title: "Прогноз конца месяца",
+          donut_title: "Структура расходов",
+          trend_title: "Динамика за 6 месяцев",
+          nav_overview: "Обзор",
+          nav_tx: "Операции",
+          nav_budgets: "Бюджеты",
+          nav_more: "Ещё"
+        },
+        kk: {
+          subtitle: "Алматы · Қаржы, бюджет және есеп",
+          vs_prev: "Алдыңғы ай",
+          demo_btn: "Демо",
+          reset_btn: "Тазарту",
+          income: "Кіріс",
+          expense: "Шығыс",
+          balance_savings: "Баланс және жинақ үлесі",
+          savings_lbl: "Жинақ үлесі",
+          ops_lbl: "опер.",
+          vs_prefix: "Қарсы",
+          forecast_title: "Ай соңындағы болжам",
+          donut_title: "Шығыс құрылымы",
+          trend_title: "6 айлық динамика",
+          nav_overview: "Шолу",
+          nav_tx: "Операция",
+          nav_budgets: "Бюджет",
+          nav_more: "Қосымша"
+        },
+        en: {
+          subtitle: "Almaty · Finances, budgets & ledger",
+          vs_prev: "vs Prev. mo.",
+          demo_btn: "Demo",
+          reset_btn: "Reset",
+          income: "Income",
+          expense: "Expense",
+          balance_savings: "Balance & savings rate",
+          savings_lbl: "Savings rate",
+          ops_lbl: "tx",
+          vs_prefix: "vs",
+          forecast_title: "End-of-month forecast",
+          donut_title: "Expense breakdown",
+          trend_title: "6-month trend",
+          nav_overview: "Overview",
+          nav_tx: "Ledger",
+          nav_budgets: "Budgets",
+          nav_more: "More"
         }
-        cell+=char;
-      }
-      if(quoted)throw new Error(labels.import_error+': CSV');
-      if(cell.length||row.length){row.push(cell);if(row.some(part=>part.trim()))rows.push(row)}
-      return rows;
-    }
-    function buildImportMappings(headers){
-      const profile=$('import-profile').value;
-      const profileAliases={
-        kaspi:{occurred_on:['дата/время','operation date'],kind:['тип транзакции'],description:['описание операции']},
-        freedom:{occurred_on:['дата операции'],kind:['тип операции'],description:['назначение платежа','details of operation']}
-      }[profile]||{};
-      const headerKeys=headers.map(normalizeHeader);
-      $('import-columns').innerHTML=importFields.map(([key,label,required,aliases])=>{
-        const extended=[...aliases,...(profileAliases[key]||[])].map(normalizeHeader);
-        const detected=headerKeys.findIndex(header=>extended.some(alias=>header.includes(alias)||alias.includes(header)));
-        const options=`<option value="">${safe(labels.select_mapping)}</option>`+headers.map((header,index)=>
-          `<option value="${index}" ${index===detected?'selected':''}>${safe(header||labels.import_column_fallback.replace('{number}',String(index+1)))}</option>`).join('');
-        return `<label>${safe(label)}${required?' · *':''}<select data-import-field="${key}" ${required?'required':''}>${options}</select></label>`;
-      }).join('');
-      localizeRequiredFieldValidation($('import-columns'));
-    }
-    function normalizeImportKind(value,amount){
-      const normalized=String(value||'').trim().toLocaleLowerCase();
-      if(/income|credit|приход|поступлен|зачислен|кіріс/.test(normalized))return 'income';
-      if(/expense|debit|расход|списан|оплат|шығыс/.test(normalized))return 'expense';
-      const amountText=String(amount||'').trim().replace(/[−–]/g,'-');
-      if(amountText.startsWith('-'))return 'expense';
-      if(amountText.startsWith('+'))return 'income';
-      return '';
-    }
-    function normalizeImportCategory(value){
-      const candidate=String(value||'').trim().toLocaleLowerCase();
-      return Object.keys(labels.categories).find(key=>key.toLocaleLowerCase()===candidate||
-        String(labels.categories[key]).toLocaleLowerCase()===candidate)||String(value||'Другое').trim();
-    }
-    function buildImportRecords(csvRows){
-      const dataRows=csvRows.slice(1);
-      return dataRows.map(row=>{
-        const values=Object.fromEntries([...document.querySelectorAll('[data-import-field]')].map(select=>{
-          const index=select.value===''?-1:Number(select.value);
-          return [select.dataset.importField,index<0?'':String(row[index]??'').trim()];
-        }));
-        const rawAmount=values.amount.replace(/[−–]/g,'-').trim();
-        const amount=rawAmount.replace(/^[+-]/,'');
-        let costCenterId=null;
-        if(values.cost_center_id){
-          const center=currentCostCenters.find(item=>item.name.toLocaleLowerCase()===values.cost_center_id.toLocaleLowerCase()||
-            centerName(item.name).toLocaleLowerCase()===values.cost_center_id.toLocaleLowerCase());
-          costCenterId=center?center.id:-1;
+      };
+
+      const DEMO_PRESETS = {
+        family: {
+          label: "Семья и быт",
+          desc: "Доход, аренда, 4 500 ₸ в Еде / Операциях и лимиты",
+          txs: [
+            ["income", 65000000, "salary", "Общие", "01", "Зарплата"],
+            ["expense", 18000000, "housing", "Администрация", "03", "Аренда"],
+            ["expense", 450000, "food", "Операции", "08", "Демо: обед 4 500 ₸"],
+            ["expense", 6800000, "transport", "Продажи", "11", "Поездки"],
+            ["expense", 12000000, "education", "Общие", "15", "Курсы"],
+            ["expense", 4500000, "comms", "Операции", "18", "Связь"]
+          ],
+          budgets: [
+            ["housing", "Администрация", 21000000],
+            ["food", "Операции", 6000000],
+            ["transport", "Продажи", 2500000]
+          ]
+        },
+        student: {
+          label: "Студент (Алматы)",
+          desc: "Стипендия, комната, еда (4 500 ₸) и проезд",
+          txs: [
+            ["income", 18000000, "salary", "Общие", "01", "Стипендия / подработка"],
+            ["expense", 6500000, "housing", "Администрация", "03", "Комната"],
+            ["expense", 450000, "food", "Операции", "06", "Обед 4 500 ₸"],
+            ["expense", 3200000, "food", "Операции", "12", "Продукты"],
+            ["expense", 1800000, "transport", "Продажи", "14", "Транспорт"]
+          ],
+          budgets: [
+            ["housing", "Администрация", 7000000],
+            ["food", "Операции", 5500000],
+            ["transport", "Продажи", 2500000]
+          ]
+        },
+        fx: {
+          label: "Фриланс / Мультивалюта",
+          desc: "Операции в KZT, USD и EUR с ручными курсами",
+          txs: [
+            ["income", 45000000, "other_income", "Продажи", "02", "Контракт USD", "USD", "450", 100000],
+            ["expense", 14700000, "housing", "Администрация", "05", "Офис EUR", "EUR", "490", 30000],
+            ["expense", 450000, "food", "Операции", "09", "Кофе и обед 4 500 ₸", "KZT", "1", 450000],
+            ["expense", 5400000, "comms", "Операции", "16", "Сервисы и связь", "KZT", "1", 5400000]
+          ],
+          budgets: [
+            ["housing", "Администрация", 16000000],
+            ["comms", "Операции", 8000000]
+          ]
+        },
+        stress: {
+          label: "Стресс-тест лимитов",
+          desc: "Состояния normal, warning и exceeded",
+          txs: [
+            ["income", 40000000, "salary", "Общие", "01", "Доход месяца"],
+            ["expense", 450000, "food", "Операции", "04", "Обед 4 500 ₸"],
+            ["expense", 12000000, "food", "Операции", "10", "Перерасход по еде"],
+            ["expense", 8500000, "transport", "Продажи", "13", "Почти лимит транспорта"],
+            ["expense", 5000000, "shopping", "Общие", "17", "Покупки в норме"]
+          ],
+          budgets: [
+            ["food", "Операции", 10000000],
+            ["transport", "Продажи", 10000000],
+            ["shopping", "Общие", 15000000]
+          ]
         }
-        return {
-          occurred_on:values.occurred_on,
-          kind:normalizeImportKind(values.kind,rawAmount),
-          amount,
-          category:normalizeImportCategory(values.category||'Другое'),
-          description:values.description,
-          currency:(values.currency||'KZT').toUpperCase(),
-          fx_rate:values.fx_rate,
-          cost_center_id:costCenterId,
-          external_reference:values.external_reference,
-          force_duplicate:false
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      let prefs = loadPrefs();
+      let state = loadState();
+      let activeMonth = "2026-12";
+      let editingTxId = null;
+      let pendingAction = null;
+      let selectedPreset = "family";
+      let resetMode = "demo_month";
+      let stagedImportRows = [];
+      let undoCallback = null;
+      let toastTimer = null;
+
+      function loadPrefs() {
+        try {
+          return Object.assign(
+            { lang: "ru", theme: "auto", privacy: false, comparePrev: true },
+            JSON.parse(localStorage.getItem(PREF_KEY) || "{}")
+          );
+        } catch {
+          return { lang: "ru", theme: "auto", privacy: false, comparePrev: true };
+        }
+      }
+
+      function savePrefs() {
+        localStorage.setItem(PREF_KEY, JSON.stringify(prefs));
+      }
+
+      function createSeedState() {
+        const base = {
+          transactions: [],
+          budgets: [],
+          templates: [
+            { id: 1, name: "Обед 4 500 ₸", kind: "expense", category: "food", costCenter: "Операции", currency: "KZT", fxRate: "1", originalMinor: 450000, amountTiyn: 450000, description: "Обед" }
+          ],
+          costCenters: ["Общие", "Администрация", "Продажи", "Операции"],
+          rates: { KZT: "1", USD: "450", EUR: "490", RUB: "5.2" },
+          fingerprints: [],
+          reserveTiyn: 90000000,
+          nextId: 100
         };
-      });
-    }
-    function updateImportSelection(){
-      const selected=[...document.querySelectorAll('[data-import-select]:checked')].length;
-      if($('import-selected-count'))$('import-selected-count').textContent=`${labels.import_selected}: ${selected}`;
-      if($('import-commit'))$('import-commit').disabled=selected===0;
-    }
-    function renderImportPreview(result){
-      importPreview=result.rows||[];
-      const body=$('import-rows');
-      body.innerHTML=importPreview.map((row,index)=>{
-        const ready=row.valid&&!row.duplicate;const error=(row.errors||[]).join('; ');
-        return `<tr><td><label><input type="checkbox" data-import-select="${index}" ${ready?'checked':''} ${row.valid?'':'disabled'} aria-label="${labels.import_selected}"> ${row.row}</label></td>
-          <td>${row.valid?(row.duplicate?labels.import_duplicate:labels.import_valid):labels.import_error}</td>
-          <td>${safe(row.occurred_on?formattedDate(row.occurred_on):'—')}</td><td>${safe(row.kind==='income'?labels.income_kind:row.kind==='expense'?labels.expense_kind:'—')}</td>
-          <td>${row.valid?safe(originalMoney(row.original_amount_minor,row.original_currency)):'—'}</td>
-          <td>${safe(row.category?categoryName(row.category):'—')}</td>
-          <td class="import-row-error">${safe(error|| (row.duplicate?labels.import_duplicate:''))}
-            ${row.duplicate&&row.valid?`<label class="force-duplicate"><input type="checkbox" data-import-force="${index}">${labels.import_force_duplicate}</label>`:''}</td></tr>`;
-      }).join('');
-      $('import-preview-summary').textContent=`${labels.import_valid}: ${result.valid} · ${labels.import_duplicates}: ${result.duplicates} · ${labels.import_errors}: ${result.errors}`;
-      $('import-result').textContent='';
-      body.onchange=updateImportSelection;
-      updateImportSelection();
-    }
-    function showError(error){
-      const message=error&&typeof error.message==='string'?error.message:labels.request_failed;
-      if($('global-message'))$('global-message').textContent=message||labels.request_failed;
-    }
-    let currentTemplates=[];
-    function renderTemplates(templates){
-      currentTemplates=templates||[];
-      const select=$('template-select');if(!select)return;
-      select.innerHTML=`<option value="">${safe(labels.template_select)}</option>`+
-        currentTemplates.map(item=>`<option value="${item.id}">${safe(item.name)}</option>`).join('');
-      $('template-empty').hidden=currentTemplates.length>0;
-      $('template-apply').disabled=true;$('template-delete').disabled=true;
-    }
-    async function loadTemplates(){
-      if(!hasTemplates)return;
-      const result=await request('/api/templates');
-      renderTemplates(result.templates||[]);
-    }
-    function applyTemplate(template){
-      clearEditing();
-      $('kind').value=template.kind;updateCategories();
-      $('category').value=template.category;
-      $('cost-center').value=String(template.cost_center_id);
-      if($('transaction-currency'))$('transaction-currency').value=template.original_currency;
-      if($('transaction-rate'))$('transaction-rate').value=template.fx_rate;
-      updateTransactionCurrency(false);
-      const digits=currencyMinorUnits[template.original_currency]||2;
-      $('amount').value=(template.original_amount_minor/(10**digits)).toFixed(digits);
-      updateRequiredFieldValidity($('amount'));
-      $('description').value=template.description;
-    }
-    if(hasTemplates){
-      $('template-select').addEventListener('change',()=>{
-        const selected=$('template-select').value!=='';
-        $('template-apply').disabled=!selected;$('template-delete').disabled=!selected;
-      });
-      $('template-apply').addEventListener('click',()=>{
-        const template=currentTemplates.find(item=>String(item.id)===$('template-select').value);
-        if(!template)return;
-        applyTemplate(template);activateTab('transactions');
-        $('template-message').textContent='';
-      });
-      $('template-save').addEventListener('click',async()=>{
-        const message=$('template-message');message.textContent='';
-        const operation={kind:$('kind').value,amount:$('amount').value,category:$('category').value,
-          occurred_on:occurredOn.value,description:$('description').value,
-          cost_center_id:Number($('cost-center').value),
-          ...(hasCurrency?{currency:$('transaction-currency').value,fx_rate:$('transaction-rate').value}:{})};
-        try{
-          await request('/api/templates',{method:'POST',headers:{'Content-Type':'application/json'},
-            body:JSON.stringify({name:$('template-name').value,operation})});
-          $('template-name').value='';message.textContent=labels.template_saved;
-          await loadTemplates();
-        }catch(error){message.textContent=error.message}
-      });
-      $('template-delete').addEventListener('click',async()=>{
-        const id=$('template-select').value;if(!id||!confirm(labels.template_delete_confirm))return;
-        const message=$('template-message');message.textContent='';
-        try{
-          await request('/api/templates/'+id,{method:'DELETE'});
-          message.textContent=labels.template_deleted;await loadTemplates();
-        }catch(error){message.textContent=error.message}
-      });
-    }
-    function notifyDashboardChanged(){currentPage=1;window.dispatchEvent(new CustomEvent('qarzhy:refresh'))}
-    async function refresh(){
-      if(!hasTransactions)return;
-      const params=new URLSearchParams({month:month.value,page:String(currentPage),page_size:String(pageSize)});
-      if($('transaction-search')&&$('transaction-search').value.trim())params.set('search',$('transaction-search').value.trim());
-      if($('transaction-type')&&$('transaction-type').value)params.set('kind',$('transaction-type').value);
-      if($('transaction-category')&&$('transaction-category').value)params.set('category',$('transaction-category').value);
-      if($('transaction-center')&&$('transaction-center').value)params.set('cost_center_id',$('transaction-center').value);
-      const data=await request('/api/dashboard?'+params.toString());
-      if($('global-message'))$('global-message').textContent='';
-      if($('onboarding-empty'))$('onboarding-empty').hidden=Number(data.total_transaction_count)>0;
-      updateCostCenters(data.cost_centers);
-      currentTransactions=data.transactions;
-      currentRates=Object.fromEntries((data.exchange_rates||[]).map(row=>[row.currency,row.kzt_per_unit]));
-      if(!currentRates[displayCurrency])displayCurrency='KZT';
-      if($('display-currency'))$('display-currency').value=displayCurrency;
-      updateExchangeRateList();
-      if(data.transaction_page)renderPagination(data.transaction_page);
-      updateTransactionCategories();
-      if(hasSummary){
-        $('income').textContent=money(data.income);$('expense').textContent=money(data.expense);
-        $('balance').textContent=money(data.balance);$('balance').className='money '+(data.balance<0?'expense':'income');
-        renderCashflow(data.daily_flow||[]);
-        $('category-breakdown').innerHTML=data.categories.length?data.categories.map(row=>`<div class="budgetrow">
-          <div class="budgetmeta"><strong>${safe(categoryName(row.category))}</strong><span>${money(row.spent)}</span></div>
-          <div class="track"><div class="bar" style="width:${Math.max(3,Math.round(row.spent/Math.max(1,...data.categories.map(item=>item.spent))*100))}%"></div></div>
-        </div>`).join(''):'<div class="empty">'+safe(labels.no_categories)+'</div>';
-      }
-      if(hasTrends){
-        const previous=data.previous_expense||0;const change=previous?((data.expense-previous)/previous*100):null;
-        $('trend').textContent=change===null?labels.no_previous_month:`${change>0?'+':''}${change.toFixed(1)}%`;
-        $('trend').className='money '+(change>0?'expense':'income');
-        $('trend-note').textContent=previous?`${labels.last_month}: ${money(previous)}`:labels.comparison_hint;
-      }
-      if(hasCenterAnalytics)renderCenterSummary(data.cost_center_summary);
-      renderTransactions();
-      if(hasBudgets){
-        $('budgets').innerHTML=data.budgets.length?data.budgets.map(item=>`<div class="budgetrow">
-          <div class="budgetmeta"><strong>${safe(centerName(item.cost_center))} · ${safe(categoryName(item.category))}</strong>
-          <span>${money(item.spent)} / ${money(item.limit)}</span></div>
-          <div class="track"><div class="bar ${item.status}" style="width:${item.progress}%"></div></div>
-          <div class="state-label">${labels['budget_'+item.status]}</div></div>`).join('')
-          :'<div class="empty">'+safe(labels.budget_empty)+'</div>';
-        $('plan-fact').innerHTML=data.plan_fact.length?data.plan_fact.map(item=>{
-          const balance=item.has_plan?(item.overrun?`${labels.overrun}: ${money(item.overrun)}`:money(item.remaining)):labels.no_plan;
-          const variance=item.has_plan?money(item.variance):labels.no_plan;
-          return `<tr><td>${safe(categoryName(item.category))}</td>
-            <td>${safe(centerName(item.cost_center))}</td>
-            <td>${item.has_plan?money(item.plan):'—'}</td><td>${money(item.fact)}</td>
-            <td class="${item.overrun?'expense':'income'}">${balance}</td>
-            <td class="${item.variance>0?'expense':'income'}">${item.variance>0?'+':''}${variance}</td></tr>`;
-        }).join(''):`<tr><td colspan="6" class="empty">${labels.plan_fact_empty}</td></tr>`;
-      }
-      if($('export'))$('export').href='/api/export.csv?month='+encodeURIComponent(month.value)+'&lang='+encodeURIComponent(language);
-      if($('export-xlsx'))$('export-xlsx').href='/api/export.xlsx?month='+encodeURIComponent(month.value)+'&lang='+encodeURIComponent(language);
-    }
-    function updateCategories(){
-      const options=$('kind').value==='income'?incomeCategories:expenseCategories;
-      $('category').innerHTML=options.map(value=>`<option value="${safe(value)}">${safe(categoryName(value))}</option>`).join('');
-    }
-    function clearEditing(){
-      editingId=null;$('transaction-form').reset();$('kind').value='expense';updateCategories();
-      if($('transaction-currency'))$('transaction-currency').value='KZT';
-      if($('transaction-rate'))$('transaction-rate').value='1';
-      updateTransactionCurrency();
-      refreshRequiredFieldValidity($('transaction-form'));
-      setOccurredOn(localToday.slice(0,10));$('transaction-heading').textContent=labels.add_transaction;
-      $('transaction-submit').textContent=labels.save;$('cancel-edit').hidden=true;
-    }
-    function startEditing(transaction){
-      editingId=transaction.id;$('kind').value=transaction.kind;updateCategories();
-      $('category').value=transaction.category;
-      $('cost-center').value=transaction.cost_center_id;
-      if($('transaction-currency'))$('transaction-currency').value=transaction.original_currency;
-      if($('transaction-rate'))$('transaction-rate').value=transaction.fx_rate;
-      updateTransactionCurrency(false);
-      const digits=currencyMinorUnits[transaction.original_currency]||2;
-      $('amount').value=(transaction.original_amount_minor/(10**digits)).toFixed(digits);
-      updateRequiredFieldValidity($('amount'));
-      setOccurredOn(transaction.occurred_on);$('description').value=transaction.description;
-      $('transaction-heading').textContent=labels.editing;$('transaction-submit').textContent=labels.update;
-      $('cancel-edit').hidden=false;$('form-message').textContent='';
-      $('transaction-form').scrollIntoView({behavior:'smooth',block:'center'});
-    }
-    function startRepeating(transaction){
-      clearEditing();
-      $('kind').value=transaction.kind;updateCategories();
-      $('category').value=transaction.category;
-      $('cost-center').value=transaction.cost_center_id;
-      if($('transaction-currency'))$('transaction-currency').value=transaction.original_currency;
-      if($('transaction-rate'))$('transaction-rate').value=transaction.fx_rate;
-      updateTransactionCurrency(false);
-      const digits=currencyMinorUnits[transaction.original_currency]||2;
-      $('amount').value=(transaction.original_amount_minor/(10**digits)).toFixed(digits);
-      updateRequiredFieldValidity($('amount'));
-      $('description').value=transaction.description;
-      $('transaction-heading').textContent=labels.repeat_transaction;
-      $('form-message').textContent=labels.repeat_hint;
-      setMonth(localToday.slice(0,7));
-      activateTab('transactions');
-      notifyDashboardChanged();
-      $('transaction-form').scrollIntoView({behavior:'smooth',block:'center'});
-      $('amount').focus();
-    }
-    window.addEventListener('qarzhy:refresh',()=>refresh().catch(showError));
-    if($('kind'))$('kind').addEventListener('change',updateCategories);
-    if($('transaction-currency'))$('transaction-currency').addEventListener('change',()=>updateTransactionCurrency(true));
-    for(const id of ['transaction-search','transaction-type','transaction-category','transaction-center']){
-      if($(id))$(id).addEventListener(id==='transaction-search'?'input':'change',()=>{
-        currentPage=1;
-        if(id==='transaction-search'){
-          clearTimeout(searchTimer);searchTimer=setTimeout(()=>refresh().catch(showError),250);
-        }else refresh().catch(showError);
-      });
-    }
-    month.addEventListener('change',()=>{currentPage=1;notifyDashboardChanged()});
-    monthNumber.addEventListener('change',()=>{syncMonth();month.dispatchEvent(new Event('change'))});
-    monthYear.addEventListener('change',()=>{syncMonth();month.dispatchEvent(new Event('change'))});
-    for(const control of [occurredDay,occurredMonth,occurredYear])control.addEventListener('change',syncOccurredOn);
-    if($('page-size'))$('page-size').addEventListener('change',()=>{
-      pageSize=Number($('page-size').value);currentPage=1;refresh().catch(showError);
-    });
-    if($('page-previous'))$('page-previous').addEventListener('click',()=>{
-      if(currentPage>1){currentPage-=1;refresh().catch(showError)}
-    });
-    if($('page-next'))$('page-next').addEventListener('click',()=>{
-      if(currentPage<currentPages){currentPage+=1;refresh().catch(showError)}
-    });
-    if($('display-currency'))$('display-currency').addEventListener('change',()=>{
-      displayCurrency=$('display-currency').value;
-      localStorage.setItem('qarzhy-display-currency',displayCurrency);
-      refresh().catch(showError);
-    });
-    if(hasTransactions){
-      $('transaction-form').addEventListener('submit',async event=>{
-        event.preventDefault();$('form-message').textContent='';
-        const requestMethod=editingId?'PUT':'POST';
-        const url=editingId?'/api/transactions/'+editingId:'/api/transactions';
-        try{
-          await request(url,{method:requestMethod,headers:{'Content-Type':'application/json'},
-            body:JSON.stringify({kind:$('kind').value,amount:$('amount').value,category:$('category').value,
-              occurred_on:$('occurred_on').value,description:$('description').value,
-              cost_center_id:Number($('cost-center').value),
-              ...(hasCurrency?{currency:$('transaction-currency').value,fx_rate:$('transaction-rate').value}:{})})});
-          clearEditing();notifyDashboardChanged();
-        }catch(error){showError(error)}
-      });
-      $('cancel-edit').addEventListener('click',clearEditing);
-    }
-    if(hasBudgets){
-      $('budget-form').addEventListener('submit',async event=>{
-        event.preventDefault();$('budget-message').textContent='';
-        try{
-          await request('/api/budgets',{method:'POST',headers:{'Content-Type':'application/json'},
-            body:JSON.stringify({month:month.value,category:$('budget-category').value,
-              amount:$('budget-amount').value,cost_center_id:Number($('budget-cost-center').value)})});
-          $('budget-message').textContent=labels.budget_saved;$('budget-amount').value='';
-          updateRequiredFieldValidity($('budget-amount'));notifyDashboardChanged();
-        }catch(error){$('budget-message').textContent=error.message}
-      });
-      $('copy-previous-budget').addEventListener('click',async()=>{
-        if(!confirm(labels.budget_copy_confirm))return;
-        const button=$('copy-previous-budget');
-        const message=$('budget-copy-message');
-        message.textContent='';
-        button.disabled=true;
-        try{
-          const result=await request('/api/budgets/copy',{method:'POST',
-            headers:{'Content-Type':'application/json'},
-            body:JSON.stringify({month:month.value})});
-          const parts=[];
-          if(result.copied)parts.push(`${labels.budget_copy_done}: ${result.copied}`);
-          if(result.skipped)parts.push(`${result.skipped} ${labels.budget_copy_skipped}`);
-          message.textContent=parts.join(' · ')||labels.budget_copy_none;
-          notifyDashboardChanged();
-        }catch(error){message.textContent=error.message}
-        finally{button.disabled=false}
-      });
-    }
-    if(hasCurrency){
-      updateTransactionCurrency();
-      $('fx-currency').addEventListener('change',()=>{
-        const code=$('fx-currency').value;
-        $('fx-rate-setting').value=currentRates[code]|| (code==='KZT'?'1':'');
-        updateRequiredFieldValidity($('fx-rate-setting'));
-      });
-      $('fx-currency').dispatchEvent(new Event('change'));
-      $('fx-rate-form').addEventListener('submit',async event=>{
-        event.preventDefault();$('fx-rate-message').textContent='';
-        try{
-          await request('/api/fx-rates',{method:'POST',headers:{'Content-Type':'application/json'},
-            body:JSON.stringify({currency:$('fx-currency').value,rate:$('fx-rate-setting').value})});
-          $('fx-rate-message').textContent=labels.fx_rate_saved;
-          await refresh();
-        }catch(error){$('fx-rate-message').textContent=error.message}
-      });
-    }
-    if(hasImport){
-      $('import-file').addEventListener('change',async()=>{
-        $('import-preview-message').textContent='';$('import-result').textContent='';
-        const file=$('import-file').files[0];
-        if(!file)return;
-        if(!file.name.toLocaleLowerCase().endsWith('.csv')){
-          $('import-preview-message').textContent=labels.import_csv_only;return;
+        const s = base;
+        function addSeed(month, presetKey) {
+          const p = DEMO_PRESETS[presetKey];
+          const [y, m] = month.split("-").map(Number);
+          const maxDay = new Date(y, m, 0).getDate();
+          for (const row of p.txs) {
+            const [kind, tiyn, cat, center, dayStr, desc, cur = "KZT", rate = "1", orig = tiyn] = row;
+            const day = String(Math.min(maxDay, Number(dayStr))).padStart(2, "0");
+            s.transactions.push({
+              id: s.nextId++,
+              kind,
+              amountTiyn: tiyn,
+              originalMinor: orig,
+              currency: cur,
+              fxRate: rate,
+              category: cat,
+              costCenter: center,
+              occurredOn: `${month}-${day}`,
+              description: desc,
+              isDemo: true,
+              demoPreset: presetKey
+            });
+          }
+          for (const [cat, center, amt] of p.budgets) {
+            s.budgets.push({ month, category: cat, costCenter: center, amountTiyn: amt, isDemo: true });
+          }
         }
-        if(file.size>1_048_576){
-          $('import-preview-message').textContent=labels.import_size_limit;return;
+        addSeed("2026-11", "student");
+        addSeed("2026-12", "family");
+        return s;
+      }
+
+      function loadState() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(DATA_KEY) || "null");
+          if (raw && Array.isArray(raw.transactions)) return raw;
+        } catch {}
+        const seeded = createSeedState();
+        localStorage.setItem(DATA_KEY, JSON.stringify(seeded));
+        return seeded;
+      }
+
+      function saveState() {
+        localStorage.setItem(DATA_KEY, JSON.stringify(state));
+      }
+
+      function applyTheme() {
+        const systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const effective = prefs.theme === "auto" ? (systemDark ? "dark" : "light") : prefs.theme;
+        document.documentElement.setAttribute("data-theme", effective);
+        $("appRoot").classList.toggle("privacy", Boolean(prefs.privacy));
+        $("btnPrivacy").textContent = prefs.privacy ? "🙈" : "👁";
+        $("btnComparePrev").classList.toggle("active", Boolean(prefs.comparePrev));
+      }
+
+      function parseDecimalTiyn(raw, currency = "KZT", fxRate = "1") {
+        const num = Number(String(raw || "").trim().replace(/\s+/g, "").replace(",", "."));
+        if (!Number.isFinite(num) || num <= 0) throw new Error("Введите корректную сумму больше нуля.");
+        const rate = currency === "KZT" ? 1 : Number(String(fxRate || "").trim().replace(",", "."));
+        if (!Number.isFinite(rate) || rate <= 0) throw new Error("Введите корректный курс валюты.");
+        const originalMinor = Math.round(num * 100);
+        const amountTiyn = currency === "KZT" ? originalMinor : Math.round(num * rate * 100);
+        return { originalMinor, amountTiyn, fxRate: currency === "KZT" ? "1" : String(rate) };
+      }
+
+      function formatTenge(tiyn) {
+        const sign = tiyn < 0 ? "−" : "";
+        const abs = Math.abs(Math.round(tiyn));
+        const rub = Math.floor(abs / 100);
+        const kop = abs % 100;
+        const grouped = String(rub).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+        return kop === 0 ? `${sign}${grouped} ₸` : `${sign}${grouped},${String(kop).padStart(2, "0")} ₸`;
+      }
+
+      function catLabel(catId) {
+        const found = CATEGORIES.find((c) => c.id === catId);
+        return found ? (found[prefs.lang] || found.ru) : catId;
+      }
+
+      function shiftMonth(ym, delta) {
+        const [y, m] = ym.split("-").map(Number);
+        const d = new Date(y, m - 1 + delta, 1);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+      }
+
+      function monthLabelGen(ym) {
+        const [y, m] = ym.split("-").map(Number);
+        if (prefs.lang === "ru") return `${MONTHS_GEN_RU[m - 1]} ${y}`;
+        return `${MONTHS[prefs.lang][m - 1]} ${y}`;
+      }
+
+      function showToast(msg, onUndo = null) {
+        $("toastText").textContent = msg;
+        undoCallback = onUndo;
+        $("toastUndo").style.display = onUndo ? "inline-flex" : "none";
+        $("toast").classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          $("toast").classList.remove("show");
+          undoCallback = null;
+        }, 4500);
+      }
+
+      function openActionSheet({ title, bodyHtml, extraHtml = "", onMount, onYes }) {
+        pendingAction = onYes;
+        $("actionTitle").textContent = title;
+        $("actionBody").innerHTML = bodyHtml;
+        $("actionExtra").innerHTML = extraHtml;
+        if (typeof onMount === "function") onMount();
+        $("actionSheet").classList.add("show");
+      }
+
+      function closeActionSheet() {
+        pendingAction = null;
+        $("actionSheet").classList.remove("show");
+      }
+
+      function openDemoModal() {
+        const cards = Object.entries(DEMO_PRESETS).map(([k, p]) => `
+          <button type="button" class="choice-btn ${k === selectedPreset ? "active" : ""}" data-preset="${k}">
+            <strong>${p.label}</strong>
+            <span>${p.desc}</span>
+          </button>
+        `).join("");
+
+        openActionSheet({
+          title: "Демо-счёт для месяца",
+          bodyHtml: `<strong>Точно хотите сделать демо счёт?</strong><br><span class="muted">Данные добавятся в выбранный месяц <b>${activeMonth}</b> без переключения месяца.</span>`,
+          extraHtml: `
+            <label>Вариация демо-счёта</label>
+            <div class="choice-grid" id="demoPresetGrid">${cards}</div>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-top:4px;">
+              <input type="checkbox" id="demoReplaceChk" style="width:auto;" />
+              <span>Заменить все операции и бюджеты за ${activeMonth}</span>
+            </label>
+          `,
+          onMount: () => {
+            $("demoPresetGrid").addEventListener("click", (e) => {
+              const btn = e.target.closest("[data-preset]");
+              if (!btn) return;
+              selectedPreset = btn.dataset.preset;
+              $("demoPresetGrid").querySelectorAll(".choice-btn").forEach((b) => b.classList.toggle("active", b.dataset.preset === selectedPreset));
+            });
+          },
+          onYes: () => {
+            const replace = Boolean($("demoReplaceChk")?.checked);
+            const p = DEMO_PRESETS[selectedPreset] || DEMO_PRESETS.family;
+            if (replace) {
+              state.transactions = state.transactions.filter((t) => !t.occurredOn.startsWith(activeMonth));
+              state.budgets = state.budgets.filter((b) => b.month !== activeMonth);
+            } else {
+              state.transactions = state.transactions.filter((t) => !(t.isDemo && t.occurredOn.startsWith(activeMonth)));
+              state.budgets = state.budgets.filter((b) => !(b.isDemo && b.month === activeMonth));
+            }
+            const [y, m] = activeMonth.split("-").map(Number);
+            const maxDay = new Date(y, m, 0).getDate();
+            for (const row of p.txs) {
+              const [kind, tiyn, cat, center, dayStr, desc, cur = "KZT", rate = "1", orig = tiyn] = row;
+              const day = String(Math.min(maxDay, Number(dayStr))).padStart(2, "0");
+              state.transactions.push({
+                id: state.nextId++,
+                kind,
+                amountTiyn: tiyn,
+                originalMinor: orig,
+                currency: cur,
+                fxRate: rate,
+                category: cat,
+                costCenter: center,
+                occurredOn: `${activeMonth}-${day}`,
+                description: desc,
+                isDemo: true,
+                demoPreset: selectedPreset
+              });
+            }
+            for (const [cat, center, amt] of p.budgets) {
+              state.budgets.push({ month: activeMonth, category: cat, costCenter: center, amountTiyn: amt, isDemo: true });
+            }
+            saveState();
+            renderAll();
+            showToast(`Демо «${p.label}» добавлено в ${activeMonth}`);
+          }
+        });
+      }
+
+      function openResetModal() {
+        resetMode = "demo_month";
+        openActionSheet({
+          title: "Сброс данных",
+          bodyHtml: `Выберите, что сбросить для месяца <b>${activeMonth}</b>, и подтвердите действие.`,
+          extraHtml: `
+            <div class="choice-grid" id="resetChoiceGrid">
+              <button type="button" class="choice-btn active" data-mode="demo_month">
+                <strong>Сбросить демо</strong>
+                <span>Только демо-записи за ${activeMonth}</span>
+              </button>
+              <button type="button" class="choice-btn" data-mode="all_month">
+                <strong>Сбросить весь месяц</strong>
+                <span>Все операции и планы за ${activeMonth}</span>
+              </button>
+            </div>
+            <div class="muted" id="resetConfirmHint">Подтвердите: удалить демо-записи за ${activeMonth}?</div>
+          `,
+          onMount: () => {
+            $("resetChoiceGrid").addEventListener("click", (e) => {
+              const btn = e.target.closest("[data-mode]");
+              if (!btn) return;
+              resetMode = btn.dataset.mode;
+              $("resetChoiceGrid").querySelectorAll(".choice-btn").forEach((b) => b.classList.toggle("active", b.dataset.mode === resetMode));
+              $("resetConfirmHint").textContent = resetMode === "all_month"
+                ? `Точно хотите сбросить весь месяц ${activeMonth}?`
+                : `Точно хотите сбросить демо-записи за ${activeMonth}?`;
+            });
+          },
+          onYes: () => {
+            const snap = JSON.parse(JSON.stringify(state));
+            if (resetMode === "all_month") {
+              state.transactions = state.transactions.filter((t) => !t.occurredOn.startsWith(activeMonth));
+              state.budgets = state.budgets.filter((b) => b.month !== activeMonth);
+            } else {
+              state.transactions = state.transactions.filter((t) => !(t.isDemo && t.occurredOn.startsWith(activeMonth)));
+              state.budgets = state.budgets.filter((b) => !(b.isDemo && b.month === activeMonth));
+            }
+            saveState();
+            renderAll();
+            showToast(`Сброс выполнен для ${activeMonth}`, () => {
+              state = snap;
+              saveState();
+              renderAll();
+            });
+          }
+        });
+      }
+
+      function populateSelectors() {
+        const dict = I18N[prefs.lang] || I18N.ru;
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key]) el.textContent = dict[key];
+        });
+
+        const [curY, curM] = activeMonth.split("-");
+        $("monthSelect").innerHTML = MONTHS[prefs.lang]
+          .map((name, idx) => {
+            const val = String(idx + 1).padStart(2, "0");
+            return `<option value="${val}" ${val === curM ? "selected" : ""}>${name}</option>`;
+          })
+          .join("");
+        $("yearSelect").innerHTML = ["2025", "2026", "2027"]
+          .map((y) => `<option value="${y}" ${y === curY ? "selected" : ""}>${y}</option>`)
+          .join("");
+
+        const kind = $("txKind").value;
+        const cats = CATEGORIES.filter((c) => c.kind === kind);
+        $("txCategory").innerHTML = cats.map((c) => `<option value="${c.id}">${c[prefs.lang] || c.ru}</option>`).join("");
+
+        const expCats = CATEGORIES.filter((c) => c.kind === "expense");
+        $("budCategory").innerHTML = expCats.map((c) => `<option value="${c.id}">${c[prefs.lang] || c.ru}</option>`).join("");
+
+        const centerOpts = state.costCenters.map((c) => `<option value="${c}">${c}</option>`).join("");
+        $("txCenter").innerHTML = centerOpts;
+        $("budCenter").innerHTML = centerOpts;
+        $("txFilterCenter").innerHTML = `<option value="">Все центры</option>` + centerOpts;
+
+        if (!$("txDate").value || !$("txDate").value.startsWith(activeMonth)) {
+          $("txDate").value = `${activeMonth}-15`;
         }
-        try{
-          importCsvRows=parseCsv(await file.text());
-          if(importCsvRows.length<2)throw new Error(labels.import_no_rows);
-          if(importCsvRows.length>501)throw new Error(labels.import_row_limit);
-          buildImportMappings(importCsvRows[0]);
-          $('import-mappings').hidden=false;
-          $('import-preview-summary').textContent='';
-          $('import-rows').innerHTML='';
-        }catch(error){$('import-preview-message').textContent=error.message}
-      });
-      $('import-profile').addEventListener('change',()=>{
-        if(importCsvRows.length)buildImportMappings(importCsvRows[0]);
-      });
-      $('import-preview').addEventListener('click',async()=>{
-        $('import-preview-message').textContent='';
-        const requiredMissing=[...document.querySelectorAll('[data-import-field][required]')]
-          .some(select=>select.value==='');
-        if(requiredMissing){$('import-preview-message').textContent=labels.select_mapping;return}
-        try{
-          importRows=buildImportRecords(importCsvRows);
-          const result=await request('/api/import/preview',{method:'POST',
-            headers:{'Content-Type':'application/json'},body:JSON.stringify({records:importRows})});
-          renderImportPreview(result);
-        }catch(error){$('import-preview-message').textContent=error.message}
-      });
-      $('import-commit').addEventListener('click',async()=>{
-        const selected=[...document.querySelectorAll('[data-import-select]:checked')]
-          .map(input=>Number(input.dataset.importSelect));
-        if(!selected.length)return;
-        if(!confirm(labels.import_confirm))return;
-        const records=selected.map(index=>({
-          ...importRows[index],
-          force_duplicate:Boolean(document.querySelector(`[data-import-force="${index}"]`)?.checked)
-        }));
-        $('import-commit').disabled=true;
-        try{
-          const result=await request('/api/import/commit',{method:'POST',
-            headers:{'Content-Type':'application/json'},body:JSON.stringify({records})});
-          $('import-result').textContent=`${labels.import_done} · ${labels.import_results}: ${result.imported} · ${labels.import_duplicates}: ${result.duplicates.length} · ${labels.import_errors}: ${result.error_count}`;
-          if(result.errors.length) $('import-preview-message').textContent=result.errors.map(item=>`${labels.import_row} ${item.row}: ${item.errors.join('; ')}`).join(' · ');
-          await refresh();
-        }catch(error){$('import-result').textContent=error.message}
-        finally{updateImportSelection()}
-      });
-    }
-    let installPrompt=null;
-    window.addEventListener('beforeinstallprompt',event=>{
-      event.preventDefault();installPrompt=event;
-      if($('pwa-install'))$('pwa-install').hidden=false;
-    });
-    if($('pwa-install'))$('pwa-install').addEventListener('click',async()=>{
-      if(!installPrompt)return;
-      await installPrompt.prompt();installPrompt=null;$('pwa-install').hidden=true;
-    });
-    
-    if(hasActions){
-      $('transactions').addEventListener('click',async event=>{
-        const repeatButton=event.target.closest('[data-repeat]');
-        if(repeatButton){
-          const transaction=currentTransactions.find(row=>String(row.id)===repeatButton.dataset.repeat);
-          if(transaction)startRepeating(transaction);
+      }
+
+      function renderOverview() {
+        const dict = I18N[prefs.lang] || I18N.ru;
+        const txs = state.transactions.filter((t) => t.occurredOn.startsWith(activeMonth));
+        const inc = txs.filter((t) => t.kind === "income").reduce((s, t) => s + t.amountTiyn, 0);
+        const exp = txs.filter((t) => t.kind === "expense").reduce((s, t) => s + t.amountTiyn, 0);
+        const bal = inc - exp;
+        const savingsRate = inc > 0 ? Math.round(((inc - exp) / inc) * 100) : 0;
+
+        $("kpiIncome").textContent = formatTenge(inc);
+        $("kpiExpense").textContent = formatTenge(exp);
+        $("kpiBalance").textContent = formatTenge(bal);
+        $("kpiSavings").textContent = `${dict.savings_lbl}: ${savingsRate}% · ${txs.length} ${dict.ops_lbl}`;
+
+        if (prefs.comparePrev) {
+          const pm = shiftMonth(activeMonth, -1);
+          const prev = state.transactions.filter((t) => t.occurredOn.startsWith(pm));
+          const pInc = prev.filter((t) => t.kind === "income").reduce((s, t) => s + t.amountTiyn, 0);
+          const pExp = prev.filter((t) => t.kind === "expense").reduce((s, t) => s + t.amountTiyn, 0);
+          const dInc = inc - pInc;
+          const dExp = exp - pExp;
+          $("kpiIncomeDiff").innerHTML = `${dict.vs_prefix} ${monthLabelGen(pm)}: ${formatTenge(pInc)} <span class="delta-pill ${dInc >= 0 ? "up" : "down"}">${dInc >= 0 ? "+" : "−"}${formatTenge(Math.abs(dInc))}</span>`;
+          $("kpiExpenseDiff").innerHTML = `${dict.vs_prefix} ${monthLabelGen(pm)}: ${formatTenge(pExp)} <span class="delta-pill ${dExp <= 0 ? "up" : "down"}">${dExp >= 0 ? "+" : "−"}${formatTenge(Math.abs(dExp))}</span>`;
+        } else {
+          $("kpiIncomeDiff").textContent = "—";
+          $("kpiExpenseDiff").textContent = "—";
+        }
+
+        const [y, m] = activeMonth.split("-").map(Number);
+        const daysInMonth = new Date(y, m, 0).getDate();
+        const elapsedDays = Math.max(1, new Set(txs.filter((t) => t.kind === "expense").map((t) => t.occurredOn)).size || 15);
+        const runRate = Math.round((exp / elapsedDays) * daysInMonth);
+        const budgetsMonth = state.budgets.filter((b) => b.month === activeMonth);
+        const planSum = budgetsMonth.reduce((s, b) => s + b.amountTiyn, 0);
+        const safeDaily = Math.max(0, Math.round((Math.max(planSum, inc) - exp) / Math.max(1, daysInMonth - elapsedDays)));
+
+        $("forecastBox").innerHTML = `
+          <div class="mini-box"><div class="kpi-lbl">Прогноз расходов</div><div class="mini-val secret">${formatTenge(runRate)}</div></div>
+          <div class="mini-box"><div class="kpi-lbl">Безопасно в день</div><div class="mini-val secret">${formatTenge(safeDaily)}</div></div>
+        `;
+
+        const catMap = new Map();
+        for (const t of txs.filter((x) => x.kind === "expense")) {
+          catMap.set(t.category, (catMap.get(t.category) || 0) + t.amountTiyn);
+        }
+        const entries = [...catMap.entries()].sort((a, b) => b[1] - a[1]);
+        if (!entries.length || exp === 0) {
+          $("donutBox").innerHTML = `<div class="empty">—</div>`;
+          $("categoryBars").innerHTML = `<div class="empty">Нет расходов за месяц.</div>`;
+        } else {
+          const r = 44;
+          const circ = 2 * Math.PI * r;
+          let off = 0;
+          const segs = entries.map(([cat, val], i) => {
+            const len = (val / exp) * circ;
+            const pct = Math.round((val / exp) * 100);
+            const c = `<circle cx="60" cy="60" r="${r}" fill="none" stroke="${COLORS[i % COLORS.length]}" stroke-width="16" stroke-dasharray="${len.toFixed(1)} ${circ.toFixed(1)}" stroke-dashoffset="${(-off).toFixed(1)}" transform="rotate(-90 60 60)" data-cat="${cat}" data-val="${val}" data-pct="${pct}" style="cursor:pointer" />`;
+            off += len;
+            return c;
+          }).join("");
+          $("donutBox").innerHTML = `<svg width="120" height="120" viewBox="0 0 120 120">${segs}<text x="60" y="65" text-anchor="middle" fill="currentColor" font-size="14" font-weight="800">${entries.length}</text></svg>`;
+          $("categoryBars").innerHTML = entries.slice(0, 5).map(([cat, val], i) => {
+            const pct = Math.round((val / exp) * 100);
+            return `<div class="bar-row"><div class="bar-head"><span>${catLabel(cat)}</span><span class="secret">${formatTenge(val)} (${pct}%)</span></div><div class="track"><div class="fill" style="width:${pct}%;background:${COLORS[i % COLORS.length]}"></div></div></div>`;
+          }).join("");
+          $("donutBox").querySelectorAll("circle[data-cat]").forEach((el) => {
+            const show = () => {
+              $("donutTooltip").innerHTML = `<span><strong>${catLabel(el.dataset.cat)}</strong></span><span class="secret">${formatTenge(Number(el.dataset.val))} (${el.dataset.pct}%)</span>`;
+            };
+            el.addEventListener("click", show);
+            el.addEventListener("mouseenter", show);
+          });
+        }
+
+        const series = [-5, -4, -3, -2, -1, 0].map((d) => {
+          const ym = shiftMonth(activeMonth, d);
+          const list = state.transactions.filter((t) => t.occurredOn.startsWith(ym));
+          return {
+            ym,
+            inc: list.filter((t) => t.kind === "income").reduce((s, t) => s + t.amountTiyn, 0),
+            exp: list.filter((t) => t.kind === "expense").reduce((s, t) => s + t.amountTiyn, 0)
+          };
+        });
+        const maxVal = Math.max(1, ...series.flatMap((s) => [s.inc, s.exp]));
+        $("trendBox").innerHTML = series.map((s) => {
+          const ih = Math.round((s.inc / maxVal) * 86);
+          const eh = Math.round((s.exp / maxVal) * 86);
+          return `<div class="trend-col" data-ym="${s.ym}" data-inc="${s.inc}" data-exp="${s.exp}"><div class="trend-bars"><div class="tbar inc" style="height:${ih}px"></div><div class="tbar exp" style="height:${eh}px"></div></div><div class="tlabel">${s.ym.slice(5)}</div></div>`;
+        }).join("");
+        $("trendBox").querySelectorAll(".trend-col").forEach((col) => {
+          const show = () => {
+            $("trendTooltip").innerHTML = `<span><strong>${col.dataset.ym}</strong></span><span class="secret">+${formatTenge(Number(col.dataset.inc))} / −${formatTenge(Number(col.dataset.exp))}</span>`;
+          };
+          col.addEventListener("click", show);
+          col.addEventListener("mouseenter", show);
+        });
+
+        renderSimulator(inc, exp);
+      }
+
+      function renderSimulator(inc, exp) {
+        const reserve = Math.max(0, state.reserveTiyn || 90000000);
+        const shock = Number($("simShockPct").value || 0);
+        const simExp = Math.round(exp * (1 + shock / 100));
+        const simBal = inc - simExp;
+        const runway = (reserve / Math.max(1, simExp)).toFixed(1);
+        const needs50 = Math.round(inc * 0.5);
+        const wants30 = Math.round(inc * 0.3);
+        const save20 = Math.round(inc * 0.2);
+        $("simResults").innerHTML = `
+          <div class="mini-box"><div class="kpi-lbl">Баланс сценария</div><div class="mini-val secret">${formatTenge(simBal)}</div></div>
+          <div class="mini-box"><div class="kpi-lbl">Подушка</div><div class="mini-val">${runway} мес.</div></div>
+          <div class="mini-box"><div class="kpi-lbl">50/30/20 (База / Желания)</div><div class="mini-val secret">${formatTenge(needs50)} / ${formatTenge(wants30)}</div></div>
+          <div class="mini-box"><div class="kpi-lbl">Сбережения 20%</div><div class="mini-val secret">${formatTenge(save20)}</div></div>
+        `;
+      }
+
+      function renderTransactions() {
+        const q = ($("txSearch").value || "").trim().toLowerCase();
+        const kindF = $("txFilterKind").value;
+        const centerF = $("txFilterCenter").value;
+
+        const filtered = state.transactions
+          .filter((t) => t.occurredOn.startsWith(activeMonth))
+          .filter((t) => (!kindF || t.kind === kindF))
+          .filter((t) => (!centerF || t.costCenter === centerF))
+          .filter((t) => !q || `${t.description} ${catLabel(t.category)} ${t.costCenter}`.toLowerCase().includes(q))
+          .sort((a, b) => b.occurredOn.localeCompare(a.occurredOn) || b.id - a.id);
+
+        $("templateChips").innerHTML = state.templates.map((tpl) => `
+          <button type="button" class="chip" data-tpl-id="${tpl.id}">⚡ ${tpl.name}</button>
+        `).join("");
+
+        if (!filtered.length) {
+          $("txList").innerHTML = `<div class="empty">Нет операций по выбранным фильтрам.</div>`;
           return;
         }
-        const editButton=event.target.closest('[data-edit]');
-        if(editButton){
-          const transaction=currentTransactions.find(row=>String(row.id)===editButton.dataset.edit);
-          if(transaction)startEditing(transaction);
+
+        $("txList").innerHTML = filtered.map((t) => `
+          <div class="tx-item">
+            <div>
+              <div class="tx-title">${t.description || catLabel(t.category)} ${t.isDemo ? '<span class="badge normal">ДЕМО</span>' : ""}</div>
+              <div class="tx-meta">${t.occurredOn} · ${catLabel(t.category)} · ${t.costCenter}${t.currency !== "KZT" ? ` · ${t.currency} (${t.fxRate})` : ""}</div>
+              <div style="display:flex;gap:6px;margin-top:8px;">
+                <button type="button" class="btn btn-sm" data-edit-tx="${t.id}">Изменить</button>
+                <button type="button" class="btn btn-danger btn-sm" data-del-tx="${t.id}">Удалить</button>
+              </div>
+            </div>
+            <div class="tx-amt ${t.kind} secret">${t.kind === "income" ? "+" : "−"}${formatTenge(t.amountTiyn)}</div>
+          </div>
+        `).join("");
+      }
+
+      function renderBudgets() {
+        const txs = state.transactions.filter((t) => t.occurredOn.startsWith(activeMonth) && t.kind === "expense");
+        const plans = state.budgets.filter((b) => b.month === activeMonth);
+        if (!plans.length) {
+          $("budgetList").innerHTML = `<div class="empty">Лимиты за ${activeMonth} не заданы.</div>`;
           return;
         }
-        const deleteButton=event.target.closest('[data-delete]');if(!deleteButton)return;
-        if(!confirm(labels.confirm_delete))return;
-        try{await request('/api/transactions/'+deleteButton.dataset.delete,{method:'DELETE'});notifyDashboardChanged()}
-        catch(error){showError(error)}
+        $("budgetList").innerHTML = plans.map((p) => {
+          const spent = txs
+            .filter((t) => t.category === p.category && t.costCenter === p.costCenter)
+            .reduce((s, t) => s + t.amountTiyn, 0);
+          const ratio = p.amountTiyn > 0 ? spent / p.amountTiyn : 0;
+          const pct = Math.min(100, Math.round(ratio * 100));
+          const status = ratio >= 1 ? "exceeded" : ratio >= 0.8 ? "warning" : "normal";
+          const statusText = status === "exceeded" ? "Превышен" : status === "warning" ? "Риск ≥80%" : "В норме";
+          return `
+            <div class="tx-item" style="flex-direction:column;">
+              <div style="display:flex;justify-content:space-between;width:100%;align-items:center;">
+                <div>
+                  <div class="tx-title">${catLabel(p.category)} · ${p.costCenter}</div>
+                  <div class="tx-meta secret">Факт: ${formatTenge(spent)} из ${formatTenge(p.amountTiyn)}</div>
+                </div>
+                <span class="badge ${status}">${statusText}</span>
+              </div>
+              <div class="track" style="width:100%;margin-top:8px;">
+                <div class="fill" style="width:${pct}%;background:${status === "exceeded" ? "var(--danger)" : status === "warning" ? "var(--warn)" : "var(--ok)"}"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function renderAll() {
+        applyTheme();
+        populateSelectors();
+        renderOverview();
+        renderTransactions();
+        renderBudgets();
+      }
+
+      function detectKindAndCategory(desc, amount, profile) {
+        const low = (desc || "").toLowerCase();
+        const isIncome = amount > 0 && (profile === "freedom" ? false : /зарплат|salary|deposit|поступлен|refund/.test(low));
+        let cat = isIncome ? "other_income" : "shopping";
+        if (!isIncome) {
+          if (/еда|food|cafe|coffee|magnum|яндекс еда|glovo|ресторан|обед/.test(low)) cat = "food";
+          else if (/taxi|uber|yandex|bus|metro|транспорт|азс|fuel/.test(low)) cat = "transport";
+          else if (/аренд|rent|кск|коммунал|housing|жиль/.test(low)) cat = "housing";
+          else if (/apteka|clinic|doctor|здоров|мед/.test(low)) cat = "health";
+          else if (/course|book|school|edu|udemy|coursera/.test(low)) cat = "education";
+          else if (/beeline|kcell|tele2|связь|интернет/.test(low)) cat = "comms";
+        }
+        return { kind: isIncome ? "income" : "expense", category: cat };
+      }
+
+      function parseStatement(text, profile) {
+        const clean = (text || "").trim();
+        if (!clean) return [];
+        const rows = [];
+        const lines = clean.split(/\r?\n/).filter(Boolean);
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i];
+          if (i === 0 && /date|дата|amount|сумма|описание|description/i.test(line)) continue;
+          const sep = line.includes(";") ? ";" : line.includes("\t") ? "\t" : ",";
+          const parts = line.split(sep).map((s) => s.replace(/^"|"$/g, "").trim());
+          if (parts.length < 2) continue;
+          const rawDate = parts[0];
+          const isoDate = /^\d{4}-\d{2}-\d{2}/.test(rawDate)
+            ? rawDate.slice(0, 10)
+            : (/^\d{2}[./-]\d{2}[./-]\d{4}/.test(rawDate)
+              ? `${rawDate.slice(6, 10)}-${rawDate.slice(3, 5)}-${rawDate.slice(0, 2)}`
+              : `${activeMonth}-01`);
+          const desc = parts[1] || "Импорт";
+          const amtStr = parts[2] || parts[1] || "0";
+          const amt = Number(amtStr.replace(/\s+/g, "").replace(",", "."));
+          if (!Number.isFinite(amt) || amt === 0) continue;
+          const absTiyn = Math.round(Math.abs(amt) * 100);
+          const meta = detectKindAndCategory(desc, amt, profile);
+          const ref = `${isoDate}|${meta.kind}|${absTiyn}|${desc.toLowerCase()}`;
+          const dup = state.fingerprints.includes(ref) || state.transactions.some((t) => t.occurredOn === isoDate && t.amountTiyn === absTiyn && t.description.toLowerCase() === desc.toLowerCase());
+          rows.push({
+            occurredOn: isoDate,
+            kind: meta.kind,
+            category: meta.category,
+            costCenter: meta.kind === "income" ? "Общие" : "Операции",
+            amountTiyn: absTiyn,
+            description: desc,
+            ref,
+            dup
+          });
+        }
+        return rows;
+      }
+
+      function bindEvents() {
+        document.querySelectorAll(".nav-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const tab = btn.dataset.tab;
+            document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b === btn));
+            document.querySelectorAll(".tab-pane").forEach((p) => p.classList.toggle("active", p.id === `tab-${tab}`));
+          });
+        });
+
+        $("langSeg").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-lang]");
+          if (!btn) return;
+          prefs.lang = btn.dataset.lang;
+          $("langSeg").querySelectorAll("button").forEach((b) => b.classList.toggle("active", b === btn));
+          savePrefs();
+          renderAll();
+        });
+
+        $("btnPrivacy").addEventListener("click", () => {
+          prefs.privacy = !prefs.privacy;
+          savePrefs();
+          applyTheme();
+        });
+
+        $("btnTheme").addEventListener("click", () => {
+          const order = ["auto", "light", "dark"];
+          prefs.theme = order[(order.indexOf(prefs.theme) + 1) % order.length];
+          savePrefs();
+          applyTheme();
+          showToast(`Тема: ${prefs.theme}`);
+        });
+
+        $("btnComparePrev").addEventListener("click", () => {
+          prefs.comparePrev = !prefs.comparePrev;
+          savePrefs();
+          renderAll();
+        });
+
+        const syncPeriod = () => {
+          activeMonth = `${$("yearSelect").value}-${$("monthSelect").value}`;
+          renderAll();
+        };
+        $("monthSelect").addEventListener("change", syncPeriod);
+        $("yearSelect").addEventListener("change", syncPeriod);
+
+        $("btnDemo").addEventListener("click", openDemoModal);
+        $("btnReset").addEventListener("click", openResetModal);
+        $("btnCloseAction").addEventListener("click", closeActionSheet);
+        $("btnActionNo").addEventListener("click", closeActionSheet);
+        $("btnActionYes").addEventListener("click", () => {
+          const fn = pendingAction;
+          closeActionSheet();
+          if (typeof fn === "function") fn();
+        });
+
+        $("toastUndo").addEventListener("click", () => {
+          if (typeof undoCallback === "function") {
+            undoCallback();
+            undoCallback = null;
+          }
+          $("toast").classList.remove("show");
+        });
+
+        $("fabAdd").addEventListener("click", () => {
+          document.querySelector('.nav-btn[data-tab="tx"]').click();
+          $("txAmount").focus();
+        });
+
+        $("txKind").addEventListener("change", populateSelectors);
+        $("amountPresets").addEventListener("click", (e) => {
+          const chip = e.target.closest("[data-amt]");
+          if (chip) $("txAmount").value = chip.dataset.amt;
+        });
+
+        $("txForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          try {
+            const cur = $("txCurrency").value;
+            const parsed = parseDecimalTiyn($("txAmount").value, cur, $("txFxRate").value);
+            const rec = {
+              id: editingTxId || state.nextId++,
+              kind: $("txKind").value,
+              amountTiyn: parsed.amountTiyn,
+              originalMinor: parsed.originalMinor,
+              currency: cur,
+              fxRate: parsed.fxRate,
+              category: $("txCategory").value,
+              costCenter: $("txCenter").value,
+              occurredOn: $("txDate").value,
+              description: ($("txDesc").value || "").trim(),
+              isDemo: false
+            };
+            if (editingTxId) {
+              const idx = state.transactions.findIndex((t) => t.id === editingTxId);
+              if (idx >= 0) state.transactions[idx] = rec;
+              editingTxId = null;
+              $("btnCancelEdit").style.display = "none";
+              $("txFormTitle").textContent = "Добавить операцию";
+            } else {
+              state.transactions.push(rec);
+            }
+            saveState();
+            $("txAmount").value = "";
+            $("txDesc").value = "";
+            renderAll();
+            showToast("Операция сохранена");
+          } catch (err) {
+            showToast(err.message);
+          }
+        });
+
+        $("btnCancelEdit").addEventListener("click", () => {
+          editingTxId = null;
+          $("btnCancelEdit").style.display = "none";
+          $("txFormTitle").textContent = "Добавить операцию";
+          $("txAmount").value = "";
+          $("txDesc").value = "";
+        });
+
+        $("btnSaveTemplate").addEventListener("click", () => {
+          try {
+            const cur = $("txCurrency").value;
+            const parsed = parseDecimalTiyn($("txAmount").value, cur, $("txFxRate").value);
+            const name = ($("txDesc").value || catLabel($("txCategory").value)).trim().slice(0, 40);
+            state.templates.push({
+              id: Date.now(),
+              name,
+              kind: $("txKind").value,
+              category: $("txCategory").value,
+              costCenter: $("txCenter").value,
+              currency: cur,
+              fxRate: parsed.fxRate,
+              originalMinor: parsed.originalMinor,
+              amountTiyn: parsed.amountTiyn,
+              description: name
+            });
+            saveState();
+            renderTransactions();
+            showToast("Шаблон сохранён");
+          } catch (err) {
+            showToast(err.message);
+          }
+        });
+
+        $("templateChips").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-tpl-id]");
+          if (!btn) return;
+          const tpl = state.templates.find((x) => String(x.id) === btn.dataset.tplId);
+          if (!tpl) return;
+          $("txKind").value = tpl.kind;
+          populateSelectors();
+          $("txCategory").value = tpl.category;
+          $("txCenter").value = tpl.costCenter;
+          $("txCurrency").value = tpl.currency;
+          $("txFxRate").value = tpl.fxRate;
+          $("txAmount").value = String(tpl.originalMinor / 100);
+          $("txDesc").value = tpl.description;
+          showToast(`Шаблон «${tpl.name}» подставлен`);
+        });
+
+        $("txList").addEventListener("click", (e) => {
+          const editBtn = e.target.closest("[data-edit-tx]");
+          if (editBtn) {
+            const tx = state.transactions.find((t) => String(t.id) === editBtn.dataset.editTx);
+            if (!tx) return;
+            editingTxId = tx.id;
+            $("txFormTitle").textContent = "Редактировать операцию";
+            $("btnCancelEdit").style.display = "inline-flex";
+            $("txKind").value = tx.kind;
+            populateSelectors();
+            $("txCategory").value = tx.category;
+            $("txCenter").value = tx.costCenter;
+            $("txCurrency").value = tx.currency;
+            $("txFxRate").value = tx.fxRate;
+            $("txAmount").value = String(tx.originalMinor / 100);
+            $("txDate").value = tx.occurredOn;
+            $("txDesc").value = tx.description;
+            $("txAmount").focus();
+            return;
+          }
+          const delBtn = e.target.closest("[data-del-tx]");
+          if (delBtn) {
+            const id = Number(delBtn.dataset.delTx);
+            const snap = JSON.parse(JSON.stringify(state));
+            state.transactions = state.transactions.filter((t) => t.id !== id);
+            saveState();
+            renderAll();
+            showToast("Операция удалена", () => {
+              state = snap;
+              saveState();
+              renderAll();
+            });
+          }
+        });
+
+        $("txSearch").addEventListener("input", renderTransactions);
+        $("txFilterKind").addEventListener("change", renderTransactions);
+        $("txFilterCenter").addEventListener("change", renderTransactions);
+
+        $("budgetForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          try {
+            const parsed = parseDecimalTiyn($("budAmount").value, "KZT", "1");
+            const cat = $("budCategory").value;
+            const center = $("budCenter").value;
+            const idx = state.budgets.findIndex((b) => b.month === activeMonth && b.category === cat && b.costCenter === center);
+            if (idx >= 0) state.budgets[idx].amountTiyn = parsed.amountTiyn;
+            else state.budgets.push({ month: activeMonth, category: cat, costCenter: center, amountTiyn: parsed.amountTiyn, isDemo: false });
+            saveState();
+            $("budAmount").value = "";
+            renderAll();
+            showToast("Лимит сохранён");
+          } catch (err) {
+            showToast(err.message);
+          }
+        });
+
+        $("btnCopyPrevBudgets").addEventListener("click", () => {
+          const pm = shiftMonth(activeMonth, -1);
+          const src = state.budgets.filter((b) => b.month === pm);
+          if (!src.length) return showToast(`Нет бюджетов за ${pm}`);
+          let added = 0;
+          for (const b of src) {
+            const exists = state.budgets.some((x) => x.month === activeMonth && x.category === b.category && x.costCenter === b.costCenter);
+            if (!exists) {
+              state.budgets.push({ month: activeMonth, category: b.category, costCenter: b.costCenter, amountTiyn: b.amountTiyn, isDemo: false });
+              added++;
+            }
+          }
+          saveState();
+          renderAll();
+          showToast(`Скопировано лимитов: ${added}`);
+        });
+
+        $("simReserveInput").addEventListener("change", () => {
+          try {
+            const parsed = parseDecimalTiyn($("simReserveInput").value, "KZT", "1");
+            state.reserveTiyn = parsed.amountTiyn;
+            saveState();
+            renderOverview();
+          } catch (err) {
+            showToast(err.message);
+          }
+        });
+        $("simShockPct").addEventListener("change", renderOverview);
+        $("btnApplySimPlan").addEventListener("click", () => {
+          const txs = state.transactions.filter((t) => t.occurredOn.startsWith(activeMonth));
+          const inc = txs.filter((t) => t.kind === "income").reduce((s, t) => s + t.amountTiyn, 0);
+          if (inc <= 0) return showToast("Сначала добавьте доход за месяц");
+          const plan = [
+            ["housing", "Администрация", Math.round(inc * 0.30)],
+            ["food", "Операции", Math.round(inc * 0.20)],
+            ["transport", "Продажи", Math.round(inc * 0.10)],
+            ["shopping", "Общие", Math.round(inc * 0.15)]
+          ];
+          for (const [cat, center, amt] of plan) {
+            const idx = state.budgets.findIndex((b) => b.month === activeMonth && b.category === cat && b.costCenter === center);
+            if (idx >= 0) state.budgets[idx].amountTiyn = amt;
+            else state.budgets.push({ month: activeMonth, category: cat, costCenter: center, amountTiyn: amt, isDemo: false });
+          }
+          saveState();
+          renderAll();
+          showToast("План 50-30-20 применён");
+        });
+
+        $("statementFile").addEventListener("change", async (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const text = await file.text();
+          $("statementRaw").value = text.slice(0, 12000);
+          showToast(`Загружен ${file.name}`);
+        });
+
+        $("btnPreviewImport").addEventListener("click", () => {
+          stagedImportRows = parseStatement($("statementRaw").value, $("bankProfile").value);
+          if (!stagedImportRows.length) {
+            $("importPreviewBox").innerHTML = `<div class="empty">Строки не распознаны.</div>`;
+            return;
+          }
+          const dupCount = stagedImportRows.filter((r) => r.dup).length;
+          $("importPreviewBox").innerHTML = `
+            <div class="muted" style="margin-bottom:6px;">Строк: ${stagedImportRows.length} · Дубликатов: ${dupCount}</div>
+            <table class="preview-table"><thead><tr><th>Дата</th><th>Категория</th><th>Сумма</th><th>Статус</th></tr></thead><tbody>
+              ${stagedImportRows.slice(0, 10).map((r) => `<tr><td>${r.occurredOn}</td><td>${catLabel(r.category)}</td><td>${formatTenge(r.amountTiyn)}</td><td>${r.dup ? "Дубль" : "OK"}</td></tr>`).join("")}
+            </tbody></table>
+          `;
+        });
+
+        $("btnCommitImport").addEventListener("click", () => {
+          if (!stagedImportRows.length) stagedImportRows = parseStatement($("statementRaw").value, $("bankProfile").value);
+          let added = 0;
+          for (const r of stagedImportRows) {
+            if (r.dup) continue;
+            state.transactions.push({
+              id: state.nextId++,
+              kind: r.kind,
+              amountTiyn: r.amountTiyn,
+              originalMinor: r.amountTiyn,
+              currency: "KZT",
+              fxRate: "1",
+              category: r.category,
+              costCenter: r.costCenter,
+              occurredOn: r.occurredOn,
+              description: r.description,
+              isDemo: false
+            });
+            state.fingerprints.push(r.ref);
+            added++;
+          }
+          saveState();
+          renderAll();
+          showToast(`Импортировано: ${added}`);
+        });
+
+        function downloadFile(content, filename, mime) {
+          const blob = new Blob([content], { type: mime });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = filename;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        const safeCsv = (v) => {
+          const s = String(v ?? "");
+          const guarded = /^[=+\-@\t\r]/.test(s) ? "'" + s : s;
+          return `"${guarded.replace(/"/g, '""')}"`;
+        };
+
+        $("btnExportCsv").addEventListener("click", () => {
+          const txs = state.transactions.filter((t) => t.occurredOn.startsWith(activeMonth));
+          const header = ["date","kind","category","cost_center","amount_kzt","description"].map(safeCsv).join(",");
+          const body = txs.map((t) => [t.occurredOn, t.kind, catLabel(t.category), t.costCenter, (t.amountTiyn / 100).toFixed(2), t.description].map(safeCsv).join(",")).join("\n");
+          downloadFile("\uFEFF" + header + "\n" + body, `qarzhy_${activeMonth}.csv`, "text/csv;charset=utf-8");
+        });
+
+        $("btnExportXls").addEventListener("click", () => {
+          const txs = state.transactions.filter((t) => t.occurredOn.startsWith(activeMonth));
+          const rows = txs.map((t) => `<tr><td>${t.occurredOn}</td><td>${t.kind}</td><td>${catLabel(t.category)}</td><td>${t.costCenter}</td><td>${(t.amountTiyn / 100).toFixed(2)}</td><td>${t.description}</td></tr>`).join("");
+          const html = `<html><head><meta charset="utf-8"></head><body><table border="1"><tr><th>Дата</th><th>Тип</th><th>Категория</th><th>Центр</th><th>KZT</th><th>Описание</th></tr>${rows}</table></body></html>`;
+          downloadFile(html, `qarzhy_${activeMonth}.xls`, "application/vnd.ms-excel;charset=utf-8");
+        });
+
+        $("btnBackupJson").addEventListener("click", () => {
+          downloadFile(JSON.stringify(state, null, 2), `qarzhy_backup_${activeMonth}.json`, "application/json");
+        });
+
+        $("restoreJsonInput").addEventListener("change", async (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          try {
+            const parsed = JSON.parse(await file.text());
+            if (!Array.isArray(parsed.transactions)) throw new Error("Неверный формат бэкапа.");
+            state = parsed;
+            saveState();
+            renderAll();
+            showToast("Бэкап восстановлен");
+          } catch (err) {
+            showToast(err.message);
+          }
+        });
+
+        $("btnAddCenter").addEventListener("click", () => {
+          const name = ($("newCenterInput").value || "").trim();
+          if (!name) return;
+          if (!state.costCenters.includes(name)) state.costCenters.push(name);
+          $("newCenterInput").value = "";
+          saveState();
+          populateSelectors();
+          showToast(`Добавлен центр: ${name}`);
+        });
+
+        $("btnSaveFx").addEventListener("click", () => {
+          try {
+            const cur = $("fxCurrencySelect").value;
+            const parsed = parseDecimalTiyn($("fxRateInput").value, "KZT", "1");
+            state.rates[cur] = String(parsed.amountTiyn / 100);
+            if ($("txCurrency").value === cur) $("txFxRate").value = state.rates[cur];
+            saveState();
+            showToast(`Курс ${cur}: ${state.rates[cur]}`);
+          } catch (err) {
+            showToast(err.message);
+          }
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        bindEvents();
+        renderAll();
       });
-    }
-    async function initializeApp(){
-      try{await refresh();await loadTemplates()}
-      catch(error){showError(error)}
-    }
-    initializeApp();
+    })();
   </script>
-</body></html>
+</body>
+</html>
